@@ -49,6 +49,8 @@ button,a,.dot{-webkit-tap-highlight-color:transparent}
 .slide.active [data-r="4"]{animation-delay:.27s}
 .slide.active [data-r="5"]{animation-delay:.34s}
 .slide.active [data-r="6"]{animation-delay:.41s}
+.slide.active [data-r="7"]{animation-delay:.48s}
+.slide.active [data-r="8"]{animation-delay:.55s}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 .kicker{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-d);font-weight:600;font-size:clamp(.68rem,1vw,.8rem);letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.3rem}
@@ -160,7 +162,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .casecard .big{font-family:var(--font-d);font-weight:700;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:.35rem}
 .casecard .csub{color:var(--muted);font-size:.79rem;line-height:1.45}
 .case-note{margin-top:1.2rem;color:var(--muted-2);font-size:.8rem}
-.case-board{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.15rem}
+.case-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:.15rem}
 .adcase{background:var(--panel);border:1px solid var(--panel-brd);border-radius:18px;padding:.95rem 1rem 1rem;backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:.45rem;min-width:0}
 .adcase-h{display:flex;justify-content:space-between;align-items:flex-start;gap:.7rem}
 .adcase h3{font-family:var(--font-d);font-weight:600;font-size:1.02rem;line-height:1.15}
@@ -170,19 +172,67 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .fig{display:flex;flex-wrap:wrap;gap:.2rem .65rem;align-items:baseline}
 .fig b{font-family:var(--font-d);font-weight:700;font-size:1.2rem;line-height:1;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fig span{color:var(--muted);font-size:.76rem;line-height:1.35}
-.shots{display:flex;gap:.4rem;overflow-x:auto;max-width:100%;padding-bottom:.1rem;scrollbar-width:thin}
-.shot{flex:0 0 auto;width:108px;height:84px;padding:0;border:1px solid var(--panel-brd);border-radius:10px;overflow:hidden;background:#0b1224;cursor:zoom-in}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.shot:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.gcase{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:1rem;align-items:start;margin-top:.2rem}
-.gshots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;min-width:0}
-.gshots .shot{width:100%;height:auto}
-.gshots .shot img{height:132px;object-position:top center}
-.gshots .shot.wide{grid-column:1 / -1}
-.gshots .shot.wide img{height:168px;object-fit:contain;object-position:left top;background:#f4f6f8}
+.reline{display:flex;align-items:center;gap:.55rem;font-family:var(--font-d);font-weight:600;color:var(--green);font-size:.92rem}
+.mark{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:rgba(52,229,176,.12);border:1px solid rgba(52,229,176,.35);flex-shrink:0}
+.gallery{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.featured{display:flex;align-items:center;justify-content:center;width:100%;margin:0;padding:8px;border:1px solid var(--panel-brd);border-radius:14px;background:#10192e;box-shadow:0 12px 28px rgba(0,0,0,.32);cursor:zoom-in}
+.featured img{width:100%;max-height:320px;object-fit:contain;object-position:center;display:block;border-radius:8px;background:#fff}
+.gallery.land .featured{background:#f4f6f8}
+.gallery.land .featured img{max-height:none}
+.thumbs{display:flex;gap:.35rem;overflow-x:auto;max-width:100%;padding:2px 2px 4px;scrollbar-width:thin}
+.shot{flex:0 0 auto;width:62px;height:62px;padding:0;border:1px solid var(--panel-brd);border-radius:10px;overflow:hidden;background:#0b1224;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.shot.on{outline:2px solid var(--cyan);outline-offset:2px}
+.shot:focus-visible,.featured:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.gcase{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:.15rem}
+.fine{margin-top:.35rem;color:var(--muted-2);font-size:.74rem;line-height:1.4}
+.sales{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem;margin-top:.15rem}
+.sales-card{background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;padding:.85rem .95rem .95rem;min-width:0}
+.sales-card h3{font-family:var(--font-d);font-weight:600;font-size:.98rem;margin-bottom:.15rem}
+.mchart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;align-items:end;height:248px;margin-top:.7rem}
+.mcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;gap:.28rem}
+.mv{font-family:var(--font-d);font-weight:600;font-size:.68rem;line-height:1.15;text-align:center;color:var(--text)}
+.mtrack{width:min(100%,58px);flex:1;min-height:0;display:flex;align-items:flex-end;background:rgba(120,160,255,.1);border-radius:9px;overflow:hidden}
+.mfill{width:100%;height:var(--h);transform:scaleY(1);transform-origin:bottom;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#34e5b0,#22d3ee);transition:transform .95s cubic-bezier(.2,.7,.2,1)}
+.mcol.peak .mfill{background:linear-gradient(180deg,#7af0c4,#22d3ee)}
+.mm{font-family:var(--font-d);font-weight:600;font-size:.72rem;text-align:center}
+.ms{font-size:.64rem;color:var(--muted);text-align:center;line-height:1.2}
+.share{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:.55rem 0 .3rem}
+.share-g,.share-r{flex:var(--g) 1 0;min-width:0;transition:flex-grow 1s cubic-bezier(.2,.7,.2,1)}
+.share-g{display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#34e5b0,#22d3ee);color:#062018;font-family:var(--font-d);font-weight:700;font-size:.78rem}
+.share-r{display:flex;align-items:center;justify-content:center;background:rgba(120,160,255,.22);color:var(--text);font-family:var(--font-d);font-weight:600;font-size:.72rem}
+.sales .bar-fill{width:var(--w);transition:width .95s cubic-bezier(.2,.7,.2,1)}
+.chart-arm .mfill{transform:scaleY(0);transition:none}
+.chart-arm .bar-fill{width:0 !important;transition:none}
+.chart-arm .share-g,.chart-arm .share-r{flex-grow:0 !important;transition:none}
+@media (prefers-reduced-motion: reduce){
+  .mfill,.sales .bar-fill,.share-g,.share-r{transition:none !important;animation:none !important}
+  .chart-arm .mfill{transform:scaleY(1) !important}
+  .chart-arm .bar-fill{width:var(--w) !important}
+  .chart-arm .share-g,.chart-arm .share-r{flex-grow:var(--g) !important}
+}
+.ggroup{border:1px solid rgba(52,229,176,.38);background:rgba(52,229,176,.07);border-radius:12px;padding:.5rem .6rem .65rem;margin:.45rem 0 .5rem}
+.gcap{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;font-family:var(--font-d);font-weight:600;color:var(--green);font-size:.8rem;margin-bottom:.35rem}
+.bars.tight{gap:.42rem;margin-top:.15rem}
+.bars.tight .barrow{grid-template-columns:minmax(0,8.6rem) minmax(0,1fr) auto;gap:.35rem .5rem}
+.bars.tight .bar{height:14px}
+.bars.tight .bl{font-size:.74rem}
+.bars.tight .bv{font-size:.72rem;white-space:nowrap}
+.fold{margin-top:.65rem}
+.fold summary{cursor:pointer;font-family:var(--font-d);font-weight:600;font-size:.76rem;color:var(--cyan);list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"▸ ";color:var(--muted)}
+.fold[open] summary::before{content:"▾ "}
+.dtable{width:100%;border-collapse:collapse;font-size:.74rem;margin-top:.45rem}
+.dtable th,.dtable td{padding:.38rem .4rem;border-bottom:1px solid var(--panel-brd);text-align:right;vertical-align:top}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.dtable th{color:var(--muted-2);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.dtable caption{caption-side:top;text-align:left;font-family:var(--font-d);font-weight:600;font-size:.8rem;color:var(--text);padding:.55rem 0 .2rem}
+.dtable .tot td{font-weight:600;color:var(--text)}
+.wrapx{overflow-x:auto;max-width:100%}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:.1rem 0 .85rem}
 .kpi{background:var(--panel);border:1px solid var(--panel-brd);border-radius:14px;padding:.7rem .8rem;min-width:0}
-.kpi b{display:block;font-family:var(--font-d);font-weight:700;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.05;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi b{display:block;font-family:var(--font-d);font-weight:700;font-size:clamp(.98rem,1.45vw,1.28rem);line-height:1.05;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
 .kpi span{display:block;margin-top:.32rem;color:var(--muted);font-size:.72rem;line-height:1.35}
 .copywrap{margin-top:.95rem}
 .copywrap h3{font-family:var(--font-d);font-weight:600;font-size:1.05rem;margin-bottom:.55rem}
@@ -270,7 +320,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lang-switch{position:fixed;z-index:21;top:1.12rem;right:1.5rem;display:flex;padding:3px;gap:2px;border-radius:11px;border:1px solid var(--panel-brd);background:var(--panel);backdrop-filter:blur(8px)}
 .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;font-size:.78rem;letter-spacing:.06em;min-width:38px;height:32px;padding:0 .55rem;border-radius:8px;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--cyan-soft);color:var(--cyan)}
-.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.shots,.gshots,.kpis,.copygrid,.projects,.logo-wall,.ptable,.bars,.lead-card ul{min-width:0}
+.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ptable,.bars,.lead-card ul,.mchart{min-width:0}
 .stat,.card,.step,.ind,.lead-card,.casecard,.adcase,.kpi,.copycard,.proj,.logo-tile,.diff-cols>*,.barrow,.barrow>*,.prow,.prow>*{min-width:0}
 .casecard h3,.proj h3,.card h3,.prow .pn,.barrow .bl,.big-quote{overflow-wrap:anywhere}
 .btn,.counter{flex-shrink:0}
@@ -279,15 +329,20 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lang-switch button[aria-pressed="true"]:hover{color:var(--cyan)}
 }
 
+@media(max-width:1100px){
+  .case-board{grid-template-columns:1fr}
+  .featured img{max-height:480px}
+}
 @media(max-width:860px){
   .stats,.stats.four,.inds,.diff-cols,.lead-cols{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .cards{grid-template-columns:1fr}
   .logo-wall{grid-template-columns:repeat(4,1fr)}
-  .case-board,.gcase,.copygrid{grid-template-columns:1fr}
+  .case-board,.gcase,.copygrid,.sales{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
-  .gshots .shot img{height:112px}
-  .gshots .shot.wide img{height:150px}
+  .mchart{height:220px}
+  .mv{font-size:.6rem}
+  .bars.tight .barrow{grid-template-columns:minmax(0,6.4rem) minmax(0,1fr) auto}
   .projects{grid-template-columns:repeat(3,1fr)}
   .prow{grid-template-columns:1fr auto;gap:.4rem 1.1rem}
   .prow .pm{grid-column:1/-1;text-align:left}
@@ -440,39 +495,43 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
         <div class="adcase-h"><div><h3>Develon Chile</h3><span class="rubro" data-i18n="case.dv.r">Maquinaria pesada</span></div><span class="plat">Meta Ads</span></div>
         <p class="obj" data-i18n="case.dv.o">Anuncios de maquinaria pesada en Chile: stock de minicargadores, cargadores frontales y un concurso.</p>
         <div class="fig"><b>$60M</b><span data-i18n="case.dv.f">CLP gestionados · 67,8M impresiones · 627K clics</span></div>
-        <div class="shots" data-shots>
-          <button type="button" class="shot"><img src="assets/images/casos/develon-grid.webp" alt="Grilla de anuncios de Develon Chile en Meta Ads" data-i18n-alt="case.dv.a1" width="1400" height="336"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/develon-minicargadores.webp" alt="Anuncio de minicargadores Develon Chile" data-i18n-alt="case.dv.a2" width="464" height="728"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/develon-cargadores.webp" alt="Anuncio de cargadores frontales Develon Chile" data-i18n-alt="case.dv.a3" width="476" height="728"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/develon-punta-cana.webp" alt="Anuncio de concurso Develon Chile" data-i18n-alt="case.dv.a4" width="464" height="728"></button>
+        <div class="gallery" data-shots>
+          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/develon-minicargadores.webp" alt="Anuncio de minicargadores Develon Chile"></button>
+          <div class="thumbs">
+            <button type="button" class="shot"><img src="assets/images/casos/develon-minicargadores.webp" alt="Anuncio de minicargadores Develon Chile" data-i18n-alt="case.dv.a2" width="502" height="813"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/develon-cargadores.webp" alt="Anuncio de cargadores frontales Develon Chile" data-i18n-alt="case.dv.a3" width="502" height="615"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/develon-punta-cana.webp" alt="Anuncio de concurso Develon Chile" data-i18n-alt="case.dv.a4" width="502" height="813"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/develon-grid.webp" alt="Grilla de anuncios de Develon Chile en Meta Ads" data-i18n-alt="case.dv.a1" width="1600" height="387"></button>
+          </div>
         </div>
       </article>
       <article class="adcase">
         <div class="adcase-h"><div><h3>SolarSol</h3><span class="rubro" data-i18n="case.ss.r">Toldos y cierres de terraza</span></div><span class="plat">Meta Ads</span></div>
         <p class="obj" data-i18n="case.ss.o">Anuncios de toldos, mallas de sombra y cierres de terraza, con una oferta y piezas para colegios.</p>
         <div class="fig"><b>−50%</b><span data-i18n="case.ss.f">CPL $3.167 → $1.616</span></div>
-        <div class="shots" data-shots>
-          <button type="button" class="shot"><img src="assets/images/casos/solarsol-grid.webp" alt="Grilla de anuncios de SolarSol en Meta Ads" data-i18n-alt="case.ss.a1" width="1400" height="336"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/solarsol-terraza.webp" alt="Anuncio de oferta en cierres de terraza SolarSol" data-i18n-alt="case.ss.a2" width="476" height="728"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/solarsol-colegios.webp" alt="Anuncio de toldos para colegios SolarSol" data-i18n-alt="case.ss.a3" width="482" height="728"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/solarsol-energia.webp" alt="Anuncio de energía solar SolarSol" data-i18n-alt="case.ss.a4" width="476" height="700"></button>
+        <div class="gallery" data-shots>
+          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/solarsol-terraza.webp" alt="Anuncio de oferta en cierres de terraza SolarSol"></button>
+          <div class="thumbs">
+            <button type="button" class="shot"><img src="assets/images/casos/solarsol-terraza.webp" alt="Anuncio de oferta en cierres de terraza SolarSol" data-i18n-alt="case.ss.a2" width="504" height="813"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/solarsol-colegios.webp" alt="Anuncio de toldos para colegios SolarSol" data-i18n-alt="case.ss.a3" width="500" height="704"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/solarsol-energia.webp" alt="Anuncio de energía solar SolarSol" data-i18n-alt="case.ss.a4" width="512" height="789"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/solarsol-grid.webp" alt="Grilla de anuncios de SolarSol en Meta Ads" data-i18n-alt="case.ss.a1" width="1600" height="387"></button>
+          </div>
         </div>
       </article>
       <article class="adcase">
         <div class="adcase-h"><div><h3>iPhoneUp.cl</h3><span class="rubro" data-i18n="case.ip.r">Tienda de iPhone</span></div><span class="plat">Meta Ads</span></div>
         <p class="obj" data-i18n="case.ip.o">Anuncios en video para una tienda de iPhone, con ofertas y disponibilidad de modelos.</p>
         <div class="fig"><b data-i18n="case.ip.n">14,2M</b><span data-i18n="case.ip.f">CLP en ventas · 90 días</span></div>
-        <div class="shots" data-shots>
-          <button type="button" class="shot"><img src="assets/images/casos/iphoneup-grid.webp" alt="Grilla de anuncios de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a1" width="752" height="400"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/iphoneup-volvimos.webp" alt="Video de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a2" width="464" height="728"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/iphoneup-locos.webp" alt="Video de oferta de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a3" width="464" height="728"></button>
-          <button type="button" class="shot"><img src="assets/images/casos/iphoneup-volvimos-2.webp" alt="Segundo video de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a4" width="464" height="728"></button>
+        <div class="gallery" data-shots>
+          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/iphoneup-volvimos.webp" alt="Video de iPhoneUp.cl en Meta Ads"></button>
+          <div class="thumbs">
+            <button type="button" class="shot"><img src="assets/images/casos/iphoneup-volvimos.webp" alt="Video de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a2" width="502" height="813"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/iphoneup-locos.webp" alt="Video de oferta de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a3" width="502" height="813"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/iphoneup-volvimos-2.webp" alt="Segundo video de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a4" width="502" height="813"></button>
+            <button type="button" class="shot"><img src="assets/images/casos/iphoneup-grid.webp" alt="Grilla de anuncios de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a1" width="772" height="408"></button>
+          </div>
         </div>
-      </article>
-      <article class="adcase">
-        <div class="adcase-h"><div><h3>Cartones Kraft</h3><span class="rubro" data-i18n="case.ck.r">Generación de leads</span></div><span class="plat">Meta Ads</span></div>
-        <p class="obj" data-i18n="case.ck.o">Campañas de Meta Ads orientadas a reducir el costo por lead.</p>
-        <div class="fig"><b>−63%</b><span data-i18n="case.ck.f">CPL $2.270 → $839</span></div>
       </article>
     </div>
     <p class="case-note" data-r="4" data-i18n="case.meta.note">Creatividades tomadas de la biblioteca de anuncios de Meta. Las cifras son de la cuenta; los anuncios no muestran métricas.</p>
@@ -483,25 +542,128 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <span class="kicker" data-r="1" data-i18n="case.gg.k">Casos de éxito · Google Ads</span>
     <h2 data-r="2">Joyas Patricio Lillo<br><span class="grad">Performance Max.</span></h2>
     <div class="kpis" data-r="3">
-      <div class="kpi"><b data-i18n="case.jy.k1n">$37,5M</b><span data-i18n="case.jy.k1">ventas brutas WooCommerce · 205 pedidos · ticket ~$183.000 · ago a 12 dic 2026</span></div>
-      <div class="kpi"><b data-i18n="case.jy.k2n">más de ×3</b><span data-i18n="case.jy.k2">agosto $3,4M → octubre $11,4M · diciembre $10,4M al 12 dic</span></div>
-      <div class="kpi"><b data-i18n="case.jy.k3n">$3,4M</b><span data-i18n="case.jy.k3">Google Ads, canal principal · 1–11 dic 2026 · 21 pedidos</span></div>
+      <div class="kpi"><b data-i18n="case.jy.k1n">$35.783.020</b><span data-i18n="case.jy.k1">ventas netas WooCommerce · 1 ago–15 dic 2026</span></div>
+      <div class="kpi"><b data-i18n="case.jy.k2n">$36.663.051</b><span data-i18n="case.jy.k2">ventas brutas · 216 pedidos · 262 artículos</span></div>
+      <div class="kpi"><b data-i18n="case.jy.k3n">59,5%</b><span data-i18n="case.jy.k3">Google (anuncios + orgánico + app) de las ventas online</span></div>
       <div class="kpi"><b data-i18n="case.jy.n">31,85×</b><span data-i18n="case.jy.f">ROAS · 3 campañas PMax · 15 nov–14 dic 2026</span></div>
     </div>
     <div class="gcase" data-r="4">
       <article class="adcase">
         <div class="adcase-h"><div><h3>Joyas Patricio Lillo</h3><span class="rubro" data-i18n="case.jy.r">Joyería · retail online</span></div><span class="plat">Google Ads</span></div>
-        <p class="obj" data-i18n="case.jy.o">Tres campañas Performance Max, del 15 de noviembre al 14 de diciembre de 2026. Las ventas son del informe de WooCommerce al 12 de diciembre de 2026.</p>
+        <p class="obj" data-i18n="case.jy.o">Tres campañas Performance Max, del 15 de noviembre al 14 de diciembre de 2026. Las ventas son del informe de WooCommerce del 1 de agosto al 15 de diciembre de 2026.</p>
       </article>
-      <div class="gshots" data-shots>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-campanas.webp" alt="Campañas Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a1" width="1400" height="833"></button>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-vista-general.webp" alt="Vista general de Google Ads de Joyas Patricio Lillo" data-i18n-alt="case.jy.a2" width="1400" height="851"></button>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-vista.webp" alt="Resumen de una campaña Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a3" width="1400" height="846"></button>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-recursos.webp" alt="Grupos de recursos de Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a4" width="1400" height="855"></button>
-        <button type="button" class="shot wide"><img src="assets/images/casos/joyas-pmax-textos.webp" alt="Textos de una campaña Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a5" width="1400" height="887"></button>
+      <div class="gallery land" data-shots>
+        <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/joyas-woo.webp" alt="Ventas WooCommerce de Joyas Patricio Lillo, agosto a diciembre 2026"></button>
+        <div class="thumbs">
+          <button type="button" class="shot"><img src="assets/images/casos/joyas-woo.webp" alt="Ventas WooCommerce de Joyas Patricio Lillo, agosto a diciembre 2026" data-i18n-alt="case.jy.a6" width="1400" height="467"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/joyas-campanas.webp" alt="Campañas Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a1" width="1400" height="305"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/joyas-vista-general.webp" alt="Vista general de Google Ads de Joyas Patricio Lillo" data-i18n-alt="case.jy.a2" width="1364" height="368"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-vista.webp" alt="Resumen de una campaña Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a3" width="1364" height="448"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-recursos.webp" alt="Grupos de recursos de Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a4" width="1400" height="557"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-textos.webp" alt="Textos de una campaña Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a5" width="1400" height="834"></button>
+        </div>
       </div>
     </div>
-    <div class="copywrap" data-r="5">
+    <div class="sales" data-r="5">
+      <article class="sales-card" data-chart="month">
+        <h3 data-i18n="case.jy.mh">Ventas netas por mes</h3>
+        <p class="fine" data-i18n="case.jy.ms">1 ago – 15 dic 2026 · octubre fue 3,5× agosto</p>
+        <div class="mchart" role="img" aria-label="Ventas netas por mes de agosto a diciembre de 2026" data-i18n-aria="case.jy.chart.aria">
+          <div class="mcol"><span class="mv" data-i18n="case.jy.b.ago">$3.234.020</span><div class="mtrack"><div class="mfill" style="--h:28.9%"></div></div><span class="mm" data-i18n="case.jy.mo.ago">Ago</span><span class="ms" data-i18n="case.jy.bo.ago">29 ped.</span></div>
+          <div class="mcol"><span class="mv" data-i18n="case.jy.b.sep">$5.170.725</span><div class="mtrack"><div class="mfill" style="--h:46.1%"></div></div><span class="mm" data-i18n="case.jy.mo.sep">Sep</span><span class="ms" data-i18n="case.jy.bo.sep">31 ped.</span></div>
+          <div class="mcol peak"><span class="mv" data-i18n="case.jy.b.oct">$11.208.820</span><div class="mtrack"><div class="mfill" style="--h:100%"></div></div><span class="mm" data-i18n="case.jy.mo.oct">Oct</span><span class="ms" data-i18n="case.jy.bo.oct">54 ped.</span></div>
+          <div class="mcol"><span class="mv" data-i18n="case.jy.b.nov">$6.799.010</span><div class="mtrack"><div class="mfill" style="--h:60.7%"></div></div><span class="mm" data-i18n="case.jy.mo.nov">Nov</span><span class="ms" data-i18n="case.jy.bo.nov">45 ped.</span></div>
+          <div class="mcol"><span class="mv" data-i18n="case.jy.b.dec">$9.370.645</span><div class="mtrack"><div class="mfill" style="--h:83.6%"></div></div><span class="mm" data-i18n="case.jy.mo.dec">Dic al 15</span><span class="ms" data-i18n="case.jy.bo.dec">57 ped.</span></div>
+        </div>
+        <details class="fold">
+          <summary data-i18n="case.jy.mopen">Ver tabla de ventas por mes</summary>
+          <div class="wrapx">
+            <table class="dtable">
+              <thead><tr><th data-i18n="case.jy.th.m">Mes</th><th data-i18n="case.jy.th.v">Ventas netas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.a">Artículos</th></tr></thead>
+              <tbody data-i18n-html="case.jy.mtbody">
+                <tr><td>Agosto 2026</td><td>$3.234.020</td><td>29</td><td>33</td></tr>
+                <tr><td>Septiembre 2026</td><td>$5.170.725</td><td>31</td><td>37</td></tr>
+                <tr><td>Octubre 2026</td><td>$11.208.820</td><td>54</td><td>75</td></tr>
+                <tr><td>Noviembre 2026</td><td>$6.799.010</td><td>45</td><td>52</td></tr>
+                <tr><td>Diciembre 2026 (al 15)</td><td>$9.370.645</td><td>57</td><td>65</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </article>
+      <article class="sales-card" data-chart="channel">
+        <h3 data-i18n="case.jy.ch">Participación por canal</h3>
+        <p class="fine" data-i18n="case.jy.cs">25–28 nov y 1–11 dic 2026 · $10.026.431 · 57 pedidos</p>
+        <div class="share" role="img" aria-label="Google 59,5 por ciento de las ventas online" data-i18n-aria="case.jy.share.aria">
+          <div class="share-g" style="--g:59.5"><b data-i18n="case.jy.sh.g">59,5% Google</b></div>
+          <div class="share-r" style="--g:40.5"><b data-i18n="case.jy.sh.r">40,5%</b></div>
+        </div>
+        <div class="ggroup">
+          <div class="gcap"><span data-i18n="case.jy.gcap">Google · anuncios + orgánico + app</span><span data-i18n="case.jy.gtot">$5.970.402 · 59,5%</span></div>
+          <div class="bars tight">
+            <div class="barrow"><span class="bl" data-i18n="case.jy.c.ads">Google Ads</span><div class="bar"><div class="bar-fill win" style="--w:48.4%" data-w="48.4"></div></div><span class="bv win" data-i18n="case.jy.c.adsv">48,4%</span></div>
+            <div class="barrow"><span class="bl" data-i18n="case.jy.c.org">Orgánico Google</span><div class="bar"><div class="bar-fill win" style="--w:7.4%" data-w="7.4"></div></div><span class="bv win" data-i18n="case.jy.c.orgv">7,4%</span></div>
+            <div class="barrow"><span class="bl" data-i18n="case.jy.c.app">App Google</span><div class="bar"><div class="bar-fill win" style="--w:3.7%" data-w="3.7"></div></div><span class="bv win" data-i18n="case.jy.c.appv">3,7%</span></div>
+          </div>
+        </div>
+        <div class="bars tight">
+          <div class="barrow"><span class="bl" data-i18n="case.jy.c.dir">Directo</span><div class="bar"><div class="bar-fill" style="--w:34.4%" data-w="34.4"></div></div><span class="bv" data-i18n="case.jy.c.dirv">34,4%</span></div>
+          <div class="barrow"><span class="bl" data-i18n="case.jy.c.fb">Facebook</span><div class="bar"><div class="bar-fill" style="--w:4.5%" data-w="4.5"></div></div><span class="bv" data-i18n="case.jy.c.fbv">4,5%</span></div>
+          <div class="barrow"><span class="bl" data-i18n="case.jy.c.ig">Instagram</span><div class="bar"><div class="bar-fill" style="--w:1.1%" data-w="1.1"></div></div><span class="bv" data-i18n="case.jy.c.igv">1,1%</span></div>
+          <div class="barrow"><span class="bl" data-i18n="case.jy.c.bing">Bing</span><div class="bar"><div class="bar-fill" style="--w:0.4%" data-w="0.4"></div></div><span class="bv" data-i18n="case.jy.c.bingv">0,4%</span></div>
+        </div>
+        <p class="obj" style="margin-top:.55rem" data-i18n="case.jy.gnote">Google Ads fue el canal n.º 1: 48,4% de las ventas y 54% de los pedidos (31 de 57), más del doble que cualquier otro canal.</p>
+        <p class="fine" data-i18n="case.jy.k3s">Periodos medidos por origen del pedido: 25–28 nov y 1–11 dic 2026.</p>
+        <details class="fold">
+          <summary data-i18n="case.jy.copen">Ver tablas por canal</summary>
+          <div class="wrapx">
+            <table class="dtable">
+              <caption data-i18n="case.jy.cap.c">Combinado · $10.026.431 · 57 pedidos</caption>
+              <thead><tr><th data-i18n="case.jy.th.c">Canal</th><th data-i18n="case.jy.th.vs">Ventas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.s">% de ventas</th></tr></thead>
+              <tbody data-i18n-html="case.jy.ctbody">
+                <tr><td>Google Ads</td><td>$4.857.734</td><td>31</td><td>48,4%</td></tr>
+                <tr><td>Directo</td><td>$3.447.741</td><td>17</td><td>34,4%</td></tr>
+                <tr><td>Orgánico Google</td><td>$738.905</td><td>3</td><td>7,4%</td></tr>
+                <tr><td>Facebook</td><td>$454.588</td><td>2</td><td>4,5%</td></tr>
+                <tr><td>Referido app Google</td><td>$373.763</td><td>2</td><td>3,7%</td></tr>
+                <tr><td>Instagram</td><td>$113.900</td><td>1</td><td>1,1%</td></tr>
+                <tr><td>Referido Bing</td><td>$39.800</td><td>1</td><td>0,4%</td></tr>
+                <tr class="tot"><td>Todo Google</td><td>$5.970.402</td><td></td><td>59,5%</td></tr>
+              </tbody>
+            </table>
+            <table class="dtable">
+              <caption data-i18n="case.jy.cap.n">25–28 nov 2026 · $2.627.743 · 18 pedidos</caption>
+              <thead><tr><th data-i18n="case.jy.th.c">Canal</th><th data-i18n="case.jy.th.vs">Ventas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.s">% de ventas</th></tr></thead>
+              <tbody data-i18n-html="case.jy.ntbody">
+                <tr><td>Google Ads (fuente Google)</td><td>$1.447.923</td><td>10</td><td>55,1%</td></tr>
+                <tr><td>Directo</td><td>$574.442</td><td>5</td><td>21,9%</td></tr>
+                <tr><td>Orgánico Google</td><td>$320.690</td><td>2</td><td>12,2%</td></tr>
+                <tr><td>Referido Facebook</td><td>$284.688</td><td>1</td><td>10,8%</td></tr>
+              </tbody>
+            </table>
+            <table class="dtable">
+              <caption data-i18n="case.jy.cap.d">1–11 dic 2026 · $7.398.688 · 39 pedidos</caption>
+              <thead><tr><th data-i18n="case.jy.th.c">Canal</th><th data-i18n="case.jy.th.vs">Ventas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.s">% de ventas</th></tr></thead>
+              <tbody data-i18n-html="case.jy.dtbody">
+                <tr><td>Google Ads</td><td>$3.409.811</td><td>21</td><td>46,1%</td></tr>
+                <tr><td>Directo</td><td>$2.873.299</td><td>12</td><td>38,8%</td></tr>
+                <tr><td>Orgánico Google</td><td>$418.215</td><td>1</td><td>5,7%</td></tr>
+                <tr><td>Referido app Google</td><td>$373.763</td><td>2</td><td>5,1%</td></tr>
+                <tr><td>Referido Facebook</td><td>$169.900</td><td>1</td><td>2,3%</td></tr>
+                <tr><td>Instagram</td><td>$113.900</td><td>1</td><td>1,5%</td></tr>
+                <tr><td>Referido Bing</td><td>$39.800</td><td>1</td><td>0,5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </article>
+    </div>
+    <article class="adcase" data-r="6">
+      <div class="adcase-h"><div><h3>Academia Internacional</h3><span class="rubro" data-i18n="case.ai.r">Educación / Políticas publicitarias</span></div><span class="plat">Google Ads</span></div>
+      <p class="reline"><span class="mark" aria-hidden="true">✓</span><span data-i18n="case.ai.hi">Campañas reactivadas</span></p>
+      <p class="obj" data-i18n="case.ai.o">Las campañas de Google Ads estaban siendo inhabilitadas por la política de medicamentos con receta: el sitio web usaba términos como “Ozempic” y “Covid-19”, que no se pueden publicitar en Latinoamérica (solo en ciertos países de Europa). Hicimos una limpieza de esos términos en el sitio web y las campañas volvieron a publicarse.</p>
+    </article>
+    <div class="copywrap" data-r="7">
       <h3 data-i18n="case.jy.copyk">Ejemplos de textos de las campañas PMax</h3>
       <div class="copygrid">
         <article class="copycard">
@@ -778,18 +940,19 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.ip.a2":"iPhoneUp.cl video ad on Meta Ads",
     "case.ip.a3":"iPhoneUp.cl offer video on Meta Ads",
     "case.ip.a4":"Second iPhoneUp.cl video on Meta Ads",
-    "case.ck.r":"Lead generation",
-    "case.ck.o":"Meta Ads campaigns aimed at lowering cost per lead.",
-    "case.ck.f":"CPL $2,270 → $839",
     "case.gg.k":"Success stories · Google Ads",
-    "case.jy.k1n":"CLP 37.5M",
-    "case.jy.k1":"WooCommerce gross sales · 205 orders · avg. ticket ~CLP 183,000 · Aug to Dec 12, 2026",
-    "case.jy.k2n":"more than 3×",
-    "case.jy.k2":"August CLP 3.4M → October CLP 11.4M · December CLP 10.4M by Dec 12",
-    "case.jy.k3n":"CLP 3.4M",
-    "case.jy.k3":"Google Ads, top channel · Dec 1–11, 2026 · 21 orders",
+    "case.zoom":"Enlarge",
+    "case.ai.r":"Education / Ad policy compliance",
+    "case.ai.hi":"Campaigns back online",
+    "case.ai.o":"Google Ads campaigns were being disapproved under the prescription drugs policy: the website used terms such as “Ozempic” and “Covid-19”, which can't be advertised in Latin America (only in certain European countries). We cleaned those terms from the website and the campaigns were able to run again.",
+    "case.jy.k1n":"CLP 35,783,020",
+    "case.jy.k1":"WooCommerce net sales · Aug 1–Dec 15, 2026",
+    "case.jy.k2n":"CLP 36,663,051",
+    "case.jy.k2":"gross sales · 216 orders · 262 items",
+    "case.jy.k3n":"59.5%",
+    "case.jy.k3":"Google (ads + organic + app) of online sales",
     "case.jy.r":"Jewelry · online retail",
-    "case.jy.o":"Three Performance Max campaigns, from 15 November to 14 December 2026. Sales figures are from the WooCommerce report as of 12 December 2026.",
+    "case.jy.o":"Three Performance Max campaigns, from 15 November to 14 December 2026. Sales figures are from the WooCommerce report for 1 August to 15 December 2026.",
     "case.jy.n":"31.85×",
     "case.jy.f":"ROAS · 3 PMax campaigns · Nov 15–Dec 14, 2026",
     "case.jy.a1":"Performance Max campaigns for Joyas Patricio Lillo",
@@ -797,6 +960,64 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.a3":"Performance Max campaign summary for Joyas Patricio Lillo",
     "case.jy.a4":"Performance Max asset groups for Joyas Patricio Lillo",
     "case.jy.a5":"Performance Max ad text for Joyas Patricio Lillo",
+    "case.jy.a6":"WooCommerce sales for Joyas Patricio Lillo, August to December 2026",
+    "case.jy.mh":"Net sales by month",
+    "case.jy.ms":"Aug 1 – Dec 15, 2026 · October was 3.5× August",
+    "case.jy.chart.aria":"Monthly net sales from August to December 2026",
+    "case.jy.b.ago":"CLP 3,234,020",
+    "case.jy.b.sep":"CLP 5,170,725",
+    "case.jy.b.oct":"CLP 11,208,820",
+    "case.jy.b.nov":"CLP 6,799,010",
+    "case.jy.b.dec":"CLP 9,370,645",
+    "case.jy.mo.ago":"Aug",
+    "case.jy.mo.sep":"Sep",
+    "case.jy.mo.oct":"Oct",
+    "case.jy.mo.nov":"Nov",
+    "case.jy.mo.dec":"Dec 15",
+    "case.jy.bo.ago":"29 orders",
+    "case.jy.bo.sep":"31 orders",
+    "case.jy.bo.oct":"54 orders",
+    "case.jy.bo.nov":"45 orders",
+    "case.jy.bo.dec":"57 orders",
+    "case.jy.mopen":"View monthly sales table",
+    "case.jy.th.m":"Month",
+    "case.jy.th.v":"Net sales",
+    "case.jy.th.vs":"Sales",
+    "case.jy.th.p":"Orders",
+    "case.jy.th.a":"Items",
+    "case.jy.th.c":"Channel",
+    "case.jy.th.s":"% of sales",
+    "case.jy.mtbody":"<tr><td>August 2026</td><td>CLP 3,234,020</td><td>29</td><td>33</td></tr><tr><td>September 2026</td><td>CLP 5,170,725</td><td>31</td><td>37</td></tr><tr><td>October 2026</td><td>CLP 11,208,820</td><td>54</td><td>75</td></tr><tr><td>November 2026</td><td>CLP 6,799,010</td><td>45</td><td>52</td></tr><tr><td>December 2026 (through the 15th)</td><td>CLP 9,370,645</td><td>57</td><td>65</td></tr>",
+    "case.jy.ch":"Channel share",
+    "case.jy.cs":"Nov 25–28 and Dec 1–11, 2026 · CLP 10,026,431 · 57 orders",
+    "case.jy.share.aria":"Google drove 59.5 percent of online sales",
+    "case.jy.sh.g":"59.5% Google",
+    "case.jy.sh.r":"40.5%",
+    "case.jy.gcap":"Google · ads + organic + app",
+    "case.jy.gtot":"CLP 5,970,402 · 59.5%",
+    "case.jy.c.ads":"Google Ads",
+    "case.jy.c.adsv":"48.4%",
+    "case.jy.c.org":"Google organic",
+    "case.jy.c.orgv":"7.4%",
+    "case.jy.c.app":"Google app",
+    "case.jy.c.appv":"3.7%",
+    "case.jy.c.dir":"Direct",
+    "case.jy.c.dirv":"34.4%",
+    "case.jy.c.fb":"Facebook",
+    "case.jy.c.fbv":"4.5%",
+    "case.jy.c.ig":"Instagram",
+    "case.jy.c.igv":"1.1%",
+    "case.jy.c.bing":"Bing",
+    "case.jy.c.bingv":"0.4%",
+    "case.jy.gnote":"Google Ads alone was the #1 channel: 48.4% of sales and 54% of orders (31 of 57), more than double any other channel.",
+    "case.jy.k3s":"Measured by order source: Nov 25–28 and Dec 1–11, 2026.",
+    "case.jy.copen":"View channel tables",
+    "case.jy.cap.c":"Combined · CLP 10,026,431 · 57 orders",
+    "case.jy.cap.n":"Nov 25–28, 2026 · CLP 2,627,743 · 18 orders",
+    "case.jy.cap.d":"Dec 1–11, 2026 · CLP 7,398,688 · 39 orders",
+    "case.jy.ctbody":"<tr><td>Google Ads</td><td>CLP 4,857,734</td><td>31</td><td>48.4%</td></tr><tr><td>Direct</td><td>CLP 3,447,741</td><td>17</td><td>34.4%</td></tr><tr><td>Google organic</td><td>CLP 738,905</td><td>3</td><td>7.4%</td></tr><tr><td>Facebook</td><td>CLP 454,588</td><td>2</td><td>4.5%</td></tr><tr><td>Google app referral</td><td>CLP 373,763</td><td>2</td><td>3.7%</td></tr><tr><td>Instagram</td><td>CLP 113,900</td><td>1</td><td>1.1%</td></tr><tr><td>Bing referral</td><td>CLP 39,800</td><td>1</td><td>0.4%</td></tr><tr class=\"tot\"><td>All Google</td><td>CLP 5,970,402</td><td></td><td>59.5%</td></tr>",
+    "case.jy.ntbody":"<tr><td>Google Ads (Google source)</td><td>CLP 1,447,923</td><td>10</td><td>55.1%</td></tr><tr><td>Direct</td><td>CLP 574,442</td><td>5</td><td>21.9%</td></tr><tr><td>Google organic</td><td>CLP 320,690</td><td>2</td><td>12.2%</td></tr><tr><td>Facebook referral</td><td>CLP 284,688</td><td>1</td><td>10.8%</td></tr>",
+    "case.jy.dtbody":"<tr><td>Google Ads</td><td>CLP 3,409,811</td><td>21</td><td>46.1%</td></tr><tr><td>Direct</td><td>CLP 2,873,299</td><td>12</td><td>38.8%</td></tr><tr><td>Google organic</td><td>CLP 418,215</td><td>1</td><td>5.7%</td></tr><tr><td>Google app referral</td><td>CLP 373,763</td><td>2</td><td>5.1%</td></tr><tr><td>Facebook referral</td><td>CLP 169,900</td><td>1</td><td>2.3%</td></tr><tr><td>Instagram</td><td>CLP 113,900</td><td>1</td><td>1.5%</td></tr><tr><td>Bing referral</td><td>CLP 39,800</td><td>1</td><td>0.5%</td></tr>",
     "case.jy.copyk":"PMax ad copy examples",
     "case.jy.g1":"Gold jewelry · search and interests",
     "case.jy.g2":"18k gold hoops · search",
@@ -874,6 +1095,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   function apply(lang){
     const en=lang==='en';
     document.documentElement.lang=en?'en':'es';
+    document.querySelectorAll('[data-final]').forEach(el=>delete el.dataset.final);
     textOrig.forEach((value, el)=>{
       const key=el.getAttribute('data-i18n');
       el.textContent=en&&EN[key]!=null?EN[key]:value;
@@ -894,6 +1116,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     langEn.setAttribute('aria-pressed', en?'true':'false');
     try{ localStorage.setItem('jrg-portfolio-lang', en?'en':'es'); }catch(e){}
     document.documentElement.removeAttribute('data-lang-pending');
+    syncFeatured();
   }
   let saved='es';
   try{ const v=localStorage.getItem('jrg-portfolio-lang'); if(v==='en'||v==='es') saved=v; }catch(e){}
@@ -908,10 +1131,113 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   slides.forEach((_,idx)=>{const d=document.createElement('div');d.className='dot'+(idx===0?' on':'');d.addEventListener('click',()=>go(idx));dotsWrap.appendChild(d);});
   const dots=Array.from(dotsWrap.children);
   function animateBars(slide){
-    const fills=slide.querySelectorAll('.bar-fill');
+    const fills=[...slide.querySelectorAll('.bar-fill')].filter(f=>!f.closest('[data-chart]'));
     fills.forEach(f=>{f.style.width='0';});
     void slide.offsetWidth;
     setTimeout(()=>fills.forEach(f=>{f.style.width=(f.dataset.w||0)+'%';}),120);
+  }
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const numRe=/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?/g;
+  function numValue(raw){
+    if(/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(raw)){
+      const p=raw.split(',');
+      return parseFloat(p[0].replace(/\./g,'')+(p[1]?'.'+p[1]:''));
+    }
+    if(/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(raw)){
+      const p=raw.split('.');
+      return parseFloat(p[0].replace(/,/g,'')+(p[1]?'.'+p[1]:''));
+    }
+    if(raw.indexOf(',')!==-1 && raw.indexOf('.')===-1) return parseFloat(raw.replace(',','.'));
+    return parseFloat(raw);
+  }
+  function formatLike(raw, value){
+    const sign=value<0?'-':'';
+    const v=Math.abs(value);
+    if(/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(raw)){
+      const dec=(raw.split(',')[1]||'').length;
+      const n=(dec?v.toFixed(dec):String(Math.round(v))).split('.');
+      return sign+n[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(n[1]?(','+n[1]):'');
+    }
+    if(/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(raw)){
+      const dec=(raw.split('.')[1]||'').length;
+      const n=(dec?v.toFixed(dec):String(Math.round(v))).split('.');
+      return sign+n[0].replace(/\B(?=(\d{3})+(?!\d))/g,',')+(n[1]?('.'+n[1]):'');
+    }
+    if(raw.indexOf(',')!==-1 && raw.indexOf('.')===-1){
+      const dec=(raw.split(',')[1]||'').length;
+      const n=v.toFixed(dec).split('.');
+      return sign+n[0]+(n[1]?(','+n[1]):'');
+    }
+    if(raw.indexOf('.')!==-1) return sign+v.toFixed((raw.split('.')[1]||'').length);
+    return sign+String(Math.round(v));
+  }
+  function paintCount(text, t){
+    numRe.lastIndex=0;
+    let out='', last=0, m;
+    while((m=numRe.exec(text))){
+      out+=text.slice(last, m.index)+formatLike(m[0], numValue(m[0])*t);
+      last=m.index+m[0].length;
+    }
+    return out+text.slice(last);
+  }
+  function countLabel(el, delay, duration){
+    const finalText=el.dataset.final;
+    const t0=performance.now()+delay;
+    function frame(now){
+      if(el.dataset.final!==finalText) return;
+      const p=Math.max(0, Math.min(1, (now-t0)/duration));
+      const e=1-Math.pow(1-p, 3);
+      el.textContent=p>=1?finalText:paintCount(finalText, e);
+      if(p<1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  function playChart(card){
+    if(card.dataset.played||reduceMotion) return;
+    card.dataset.played='1';
+    card.classList.add('chart-arm');
+    const labels=[...card.querySelectorAll('.mv, .ms, .bv, .share b, .gcap span')];
+    labels.forEach(el=>{ el.dataset.final=el.textContent; el.textContent=paintCount(el.dataset.final, 0); });
+    card.querySelectorAll('.mfill, .bar-fill').forEach((el,i)=>{ el.style.transitionDelay=(i*0.06)+'s'; });
+    const shareR=card.querySelector('.share-r');
+    if(shareR) shareR.style.transitionDelay='.1s';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      void card.offsetWidth;
+      card.classList.remove('chart-arm');
+      labels.forEach(el=>{
+        const col=el.closest('.mcol');
+        const row=el.closest('.barrow');
+        let delay=0;
+        if(col) delay=[...col.parentElement.children].indexOf(col)*70;
+        else if(row) delay=[...card.querySelectorAll('.barrow')].indexOf(row)*55;
+        countLabel(el, delay, 900);
+      });
+    }));
+  }
+  let chartIO=null;
+  function setupCharts(){
+    const cards=[...document.querySelectorAll('[data-chart]')];
+    if(reduceMotion||!('IntersectionObserver' in window)) return;
+    chartIO=new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting) return;
+        const slide=entry.target.closest('.slide');
+        if(!slide||!slide.classList.contains('active')) return;
+        chartIO.unobserve(entry.target);
+        playChart(entry.target);
+      });
+    },{threshold:0.34, rootMargin:'0px 0px -8% 0px'});
+    cards.forEach(card=>{
+      card.classList.add('chart-arm');
+      chartIO.observe(card);
+    });
+  }
+  function refreshCharts(){
+    if(!chartIO) return;
+    document.querySelectorAll('[data-chart]:not([data-played])').forEach(el=>{
+      chartIO.unobserve(el);
+      chartIO.observe(el);
+    });
   }
   function go(n){
     n=Math.max(0,Math.min(total-1,n));if(n===i&&slides[i].classList.contains('active'))return;
@@ -922,9 +1248,11 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     cur.textContent=i+1;prog.style.width=(i/(total-1)*100)+'%';
     dots.forEach((d,k)=>d.classList.toggle('on',k===i));
     animateBars(slide);
+    refreshCharts();
   }
   function next(){go(i+1)}function prev(){go(i-1)}
   slides[0].classList.add('active');animateBars(slides[0]);
+  setupCharts();
   document.getElementById('next').addEventListener('click',next);
   document.getElementById('prev').addEventListener('click',prev);
   document.getElementById('zoneR').addEventListener('click',next);
@@ -943,9 +1271,29 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   }
   function closeLb(){ lbOpen=false; lb.hidden=true; lbImg.removeAttribute('src'); }
   function stepLb(d){ if(!lbSet.length) return; lbIdx=(lbIdx+d+lbSet.length)%lbSet.length; lbShow(); }
+  function syncFeatured(){
+    document.querySelectorAll('[data-shots]').forEach(gal=>{
+      const on=gal.querySelector('.shot.on img');
+      const feat=gal.querySelector('.featured img');
+      if(on&&feat) feat.alt=on.alt;
+    });
+  }
   document.querySelectorAll('[data-shots]').forEach(gal=>{
-    const imgs=[...gal.querySelectorAll('img')];
-    gal.querySelectorAll('.shot').forEach((btn,idx)=>btn.addEventListener('click',()=>openLb(imgs, idx)));
+    const shots=[...gal.querySelectorAll('.shot')];
+    const imgs=shots.map(b=>b.querySelector('img'));
+    const feat=gal.querySelector('.featured');
+    const featImg=feat.querySelector('img');
+    let idx=0;
+    function select(i){
+      idx=i;
+      shots.forEach((b,k)=>b.classList.toggle('on', k===i));
+      const src=imgs[i];
+      featImg.src=src.currentSrc||src.src;
+      featImg.alt=src.alt;
+    }
+    select(0);
+    shots.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+    feat.addEventListener('click',()=>openLb(imgs, idx));
   });
   document.getElementById('lbClose').addEventListener('click', closeLb);
   document.getElementById('lbPrev').addEventListener('click', ()=>stepLb(-1));
@@ -967,7 +1315,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   let x0=null,y0=null,tracking=false,swiped=false;
   document.addEventListener('touchstart',e=>{
     if(e.touches.length!==1){tracking=false;x0=null;return;}
-    if(e.target.closest&&e.target.closest('.shots, .gshots, .lightbox')){tracking=false;x0=null;return;}
+    if(e.target.closest&&e.target.closest('.gallery, .thumbs, .lightbox, .fold, .wrapx')){tracking=false;x0=null;return;}
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;tracking=true;swiped=false;
   },{passive:true});
   document.addEventListener('touchmove',e=>{

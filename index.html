@@ -178,6 +178,22 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .gshots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;min-width:0}
 .gshots .shot{width:100%;height:auto}
 .gshots .shot img{height:132px;object-position:top center}
+.gshots .shot.wide{grid-column:1 / -1}
+.gshots .shot.wide img{height:168px;object-fit:contain;object-position:left top;background:#f4f6f8}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:.1rem 0 .85rem}
+.kpi{background:var(--panel);border:1px solid var(--panel-brd);border-radius:14px;padding:.7rem .8rem;min-width:0}
+.kpi b{display:block;font-family:var(--font-d);font-weight:700;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.05;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{display:block;margin-top:.32rem;color:var(--muted);font-size:.72rem;line-height:1.35}
+.copywrap{margin-top:.95rem}
+.copywrap h3{font-family:var(--font-d);font-weight:600;font-size:1.05rem;margin-bottom:.55rem}
+.copygrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.copycard{background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;padding:.8rem .9rem;min-width:0}
+.copycard .kind{display:block;color:var(--cyan);font-family:var(--font-d);font-weight:600;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.15rem}
+.fieldlab{display:block;margin-top:.45rem;color:var(--muted-2);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+.pills{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.28rem}
+.pills span{font-size:.74rem;line-height:1.3;color:var(--text);border:1px solid var(--panel-brd);background:rgba(34,211,238,.08);border-radius:999px;padding:.26rem .55rem}
+.longline{margin-top:.28rem;font-family:var(--font-d);font-weight:600;font-size:.84rem;line-height:1.35}
+.copyd{margin-top:.22rem;color:var(--muted);font-size:.76rem;line-height:1.4}
 .lightbox{position:fixed;inset:0;z-index:40;background:rgba(4,8,20,.86);display:flex;align-items:center;justify-content:center;padding:4.2rem 4.4rem 5rem}
 .lightbox[hidden]{display:none !important}
 .lightbox img{max-width:min(1100px,88vw);max-height:min(78vh,820px);object-fit:contain;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.5);background:#0b1224}
@@ -254,8 +270,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lang-switch{position:fixed;z-index:21;top:1.12rem;right:1.5rem;display:flex;padding:3px;gap:2px;border-radius:11px;border:1px solid var(--panel-brd);background:var(--panel);backdrop-filter:blur(8px)}
 .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;font-size:.78rem;letter-spacing:.06em;min-width:38px;height:32px;padding:0 .55rem;border-radius:8px;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--cyan-soft);color:var(--cyan)}
-.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.shots,.gshots,.projects,.logo-wall,.ptable,.bars,.lead-card ul{min-width:0}
-.stat,.card,.step,.ind,.lead-card,.casecard,.adcase,.proj,.logo-tile,.diff-cols>*,.barrow,.barrow>*,.prow,.prow>*{min-width:0}
+.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.shots,.gshots,.kpis,.copygrid,.projects,.logo-wall,.ptable,.bars,.lead-card ul{min-width:0}
+.stat,.card,.step,.ind,.lead-card,.casecard,.adcase,.kpi,.copycard,.proj,.logo-tile,.diff-cols>*,.barrow,.barrow>*,.prow,.prow>*{min-width:0}
 .casecard h3,.proj h3,.card h3,.prow .pn,.barrow .bl,.big-quote{overflow-wrap:anywhere}
 .btn,.counter{flex-shrink:0}
 @media(hover:hover) and (pointer:fine){
@@ -268,8 +284,10 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .steps{grid-template-columns:1fr 1fr}
   .cards{grid-template-columns:1fr}
   .logo-wall{grid-template-columns:repeat(4,1fr)}
-  .case-board,.gcase{grid-template-columns:1fr}
+  .case-board,.gcase,.copygrid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
   .gshots .shot img{height:112px}
+  .gshots .shot.wide img{height:150px}
   .projects{grid-template-columns:repeat(3,1fr)}
   .prow{grid-template-columns:1fr auto;gap:.4rem 1.1rem}
   .prow .pm{grid-column:1/-1;text-align:left}
@@ -314,6 +332,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .stats,.stats.four,.inds,.steps,.lead-cols,.diff-cols{grid-template-columns:1fr}
   .diff-cols{gap:1.25rem}
   .logo-wall{grid-template-columns:repeat(3,1fr);gap:1.35rem .7rem}
+  .kpis{grid-template-columns:1fr}
   .projects{grid-template-columns:repeat(2,1fr)}
   .barrow{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem}
   .barrow .bl{grid-column:1;grid-row:1}
@@ -462,18 +481,67 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   <!-- 6b · CASOS DE ÉXITO · GOOGLE ADS -->
   <section class="slide" id="slide-cases-google">
     <span class="kicker" data-r="1" data-i18n="case.gg.k">Casos de éxito · Google Ads</span>
-    <h2 data-r="2" data-i18n-html="case.gg.h">Performance Max con<br><span class="grad">retorno medible.</span></h2>
-    <div class="gcase" data-r="3">
+    <h2 data-r="2">Joyas Patricio Lillo<br><span class="grad">Performance Max.</span></h2>
+    <div class="kpis" data-r="3">
+      <div class="kpi"><b data-i18n="case.jy.k1n">$37,5M</b><span data-i18n="case.jy.k1">ventas brutas WooCommerce · 205 pedidos · ticket ~$183.000 · ago a 12 dic 2026</span></div>
+      <div class="kpi"><b data-i18n="case.jy.k2n">más de ×3</b><span data-i18n="case.jy.k2">agosto $3,4M → octubre $11,4M · diciembre $10,4M al 12 dic</span></div>
+      <div class="kpi"><b data-i18n="case.jy.k3n">$3,4M</b><span data-i18n="case.jy.k3">Google Ads, canal principal · 1–11 dic 2026 · 21 pedidos</span></div>
+      <div class="kpi"><b data-i18n="case.jy.n">31,85×</b><span data-i18n="case.jy.f">ROAS · 3 campañas PMax · 15 nov–14 dic 2026</span></div>
+    </div>
+    <div class="gcase" data-r="4">
       <article class="adcase">
-        <div class="adcase-h"><div><h3 data-i18n="case.jy.h">E-commerce de joyería</h3><span class="rubro" data-i18n="case.jy.r">Retail online</span></div><span class="plat">Google Ads</span></div>
-        <p class="obj" data-i18n="case.jy.o">Performance Max para un e-commerce de joyería: tres campañas entre el 15 de noviembre y el 14 de diciembre de 2026.</p>
-        <div class="fig"><b data-i18n="case.jy.n">31,85×</b><span data-i18n="case.jy.f">valor de conversión sobre el costo (ROAS) · 3 campañas PMax</span></div>
+        <div class="adcase-h"><div><h3>Joyas Patricio Lillo</h3><span class="rubro" data-i18n="case.jy.r">Joyería · retail online</span></div><span class="plat">Google Ads</span></div>
+        <p class="obj" data-i18n="case.jy.o">Tres campañas Performance Max, del 15 de noviembre al 14 de diciembre de 2026. Las ventas son del informe de WooCommerce al 12 de diciembre de 2026.</p>
       </article>
       <div class="gshots" data-shots>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-campanas.webp" alt="Campañas Performance Max de un e-commerce de joyería" data-i18n-alt="case.jy.a1" width="1400" height="833"></button>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-vista-general.webp" alt="Vista general de Google Ads de un e-commerce de joyería" data-i18n-alt="case.jy.a2" width="1400" height="851"></button>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-vista.webp" alt="Resumen de una campaña Performance Max de joyería" data-i18n-alt="case.jy.a3" width="1400" height="846"></button>
-        <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-recursos.webp" alt="Grupos de recursos de Performance Max de joyería" data-i18n-alt="case.jy.a4" width="1400" height="855"></button>
+        <button type="button" class="shot"><img src="assets/images/casos/joyas-campanas.webp" alt="Campañas Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a1" width="1400" height="833"></button>
+        <button type="button" class="shot"><img src="assets/images/casos/joyas-vista-general.webp" alt="Vista general de Google Ads de Joyas Patricio Lillo" data-i18n-alt="case.jy.a2" width="1400" height="851"></button>
+        <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-vista.webp" alt="Resumen de una campaña Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a3" width="1400" height="846"></button>
+        <button type="button" class="shot"><img src="assets/images/casos/joyas-pmax-recursos.webp" alt="Grupos de recursos de Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a4" width="1400" height="855"></button>
+        <button type="button" class="shot wide"><img src="assets/images/casos/joyas-pmax-textos.webp" alt="Textos de una campaña Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a5" width="1400" height="887"></button>
+      </div>
+    </div>
+    <div class="copywrap" data-r="5">
+      <h3 data-i18n="case.jy.copyk">Ejemplos de textos de las campañas PMax</h3>
+      <div class="copygrid">
+        <article class="copycard">
+          <span class="kind" data-i18n="case.jy.g1">Joyas de oro · búsqueda e intereses</span>
+          <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
+          <div class="pills"><span>Joyas de Oro Exclusivas</span><span>Cadenas De Oro 18k</span><span>El Regalo de Oro Perfecto</span><span>Argollas en Oro Amarillo</span></div>
+          <span class="fieldlab" data-i18n="case.jy.lh">Título largo</span>
+          <p class="longline">Joyas De Oro Exclusivas Para Momentos Inolvidables: Elige Tu Pieza Favorita</p>
+          <span class="fieldlab" data-i18n="case.jy.ds">Descripciones</span>
+          <p class="copyd">Argollas de oro matrimoniales y de compromiso. Diseños eternos para tu gran día.</p>
+          <p class="copyd">Relojes de oro de alta gama para caballero y dama. Compra con garantía y envío seguro.</p>
+        </article>
+        <article class="copycard">
+          <span class="kind" data-i18n="case.jy.g2">Aros de oro 18k · búsqueda</span>
+          <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
+          <div class="pills"><span>Más de 200 aros de oro 18k</span><span>Aros italianos oro 18k</span><span>Modelos con caja y garantía</span><span>Pago seguro Transbank</span></div>
+          <span class="fieldlab" data-i18n="case.jy.lh">Título largo</span>
+          <p class="longline">Compra aros de oro 18k online o visítanos en Mall Arauco, Estación Central</p>
+          <span class="fieldlab" data-i18n="case.jy.d">Descripción</span>
+          <p class="copyd">Aros con circones, perlas cultivadas, diseños italianos y para bebé o niña.</p>
+        </article>
+        <article class="copycard">
+          <span class="kind" data-i18n="case.jy.g3">Remarketing</span>
+          <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
+          <div class="pills"><span>Vuelve por tus aros de oro 18k</span><span>Retoma tu compra de aros</span><span>Completa tu set de oro 18k</span></div>
+          <span class="fieldlab" data-i18n="case.jy.lh">Título largo</span>
+          <p class="longline">Vuelve a mirar los aros de oro 18k de Joyas Patricio Lillo</p>
+          <span class="fieldlab" data-i18n="case.jy.d">Descripción</span>
+          <p class="copyd">Retoma tu elección: más de 200 modelos de aros de oro 18k.</p>
+        </article>
+        <article class="copycard">
+          <span class="kind" data-i18n="case.jy.g4">Navidad</span>
+          <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
+          <div class="pills"><span>Regala oro esta Navidad</span><span>Tu regalo te espera</span><span>Argollas con grabado</span><span>Caja y garantía incluida</span></div>
+          <span class="fieldlab" data-i18n="case.jy.lhs">Títulos largos</span>
+          <p class="longline">Regala oro esta Navidad: argollas, aros, cadenas y pulseras de oro 18k</p>
+          <p class="longline">Gracias por confiar en nosotros: regala otra joya de oro 18k esta Navidad</p>
+          <span class="fieldlab" data-i18n="case.jy.d">Descripción</span>
+          <p class="copyd">Muchos modelos con cajita de regalo y garantía incluida. Pago seguro con Transbank.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -714,16 +782,31 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.ck.o":"Meta Ads campaigns aimed at lowering cost per lead.",
     "case.ck.f":"CPL $2,270 → $839",
     "case.gg.k":"Success stories · Google Ads",
-    "case.gg.h":"Performance Max with<br><span class=\"grad\">measurable return.</span>",
-    "case.jy.h":"Jewelry e-commerce",
-    "case.jy.r":"Online retail",
-    "case.jy.o":"Performance Max for a jewelry e-commerce store: three campaigns from 15 November to 14 December 2026.",
+    "case.jy.k1n":"CLP 37.5M",
+    "case.jy.k1":"WooCommerce gross sales · 205 orders · avg. ticket ~CLP 183,000 · Aug to Dec 12, 2026",
+    "case.jy.k2n":"more than 3×",
+    "case.jy.k2":"August CLP 3.4M → October CLP 11.4M · December CLP 10.4M by Dec 12",
+    "case.jy.k3n":"CLP 3.4M",
+    "case.jy.k3":"Google Ads, top channel · Dec 1–11, 2026 · 21 orders",
+    "case.jy.r":"Jewelry · online retail",
+    "case.jy.o":"Three Performance Max campaigns, from 15 November to 14 December 2026. Sales figures are from the WooCommerce report as of 12 December 2026.",
     "case.jy.n":"31.85×",
-    "case.jy.f":"conversion value over cost (ROAS) · 3 PMax campaigns",
-    "case.jy.a1":"Performance Max campaigns for a jewelry e-commerce store",
-    "case.jy.a2":"Google Ads overview for a jewelry e-commerce store",
-    "case.jy.a3":"Performance Max campaign summary for jewelry",
-    "case.jy.a4":"Performance Max asset groups for jewelry",
+    "case.jy.f":"ROAS · 3 PMax campaigns · Nov 15–Dec 14, 2026",
+    "case.jy.a1":"Performance Max campaigns for Joyas Patricio Lillo",
+    "case.jy.a2":"Google Ads overview for Joyas Patricio Lillo",
+    "case.jy.a3":"Performance Max campaign summary for Joyas Patricio Lillo",
+    "case.jy.a4":"Performance Max asset groups for Joyas Patricio Lillo",
+    "case.jy.a5":"Performance Max ad text for Joyas Patricio Lillo",
+    "case.jy.copyk":"PMax ad copy examples",
+    "case.jy.g1":"Gold jewelry · search and interests",
+    "case.jy.g2":"18k gold hoops · search",
+    "case.jy.g3":"Remarketing",
+    "case.jy.g4":"Christmas",
+    "case.jy.hl":"Headlines",
+    "case.jy.lh":"Long headline",
+    "case.jy.lhs":"Long headlines",
+    "case.jy.ds":"Descriptions",
+    "case.jy.d":"Description",
     "svc.k":"What I do",
     "svc.h":"Services.",
     "svc.p1":"Cross-channel strategy and execution of high-budget campaigns: Search, Performance Max, Shopping, Display, Video, Discovery and Remarketing toward your target CPA/ROAS.",

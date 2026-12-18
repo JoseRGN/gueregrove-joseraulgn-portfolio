@@ -140,16 +140,19 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lead-card li::before{content:"→";position:absolute;left:0;color:var(--cyan);font-weight:700}
 
 /* LOGO WALL (tools) */
-.logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:2.1rem 1.4rem;margin-top:.8rem}
+.logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:1.35rem 1.2rem;margin-top:.45rem}
 .logo-tile{display:flex;flex-direction:column;align-items:center;gap:.75rem;transition:transform .2s}
 @media(hover:hover) and (pointer:fine){
 .logo-tile:hover{transform:translateY(-4px)}
 }
 .logo-tile img{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .logo-tile span{font-size:.76rem;color:var(--muted);letter-spacing:.02em;text-align:center;line-height:1.2}
-.tool-extra{margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--panel-brd);display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
-.tool-extra .te-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-right:.4rem}
-.tool-extra span:not(.te-label){font-size:.78rem;color:var(--muted);border:1px solid var(--panel-brd);background:var(--panel);padding:.4rem .8rem;border-radius:8px}
+.tool-extra{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--panel-brd);display:flex;flex-wrap:wrap;gap:.45rem .5rem;align-items:center}
+.tool-extra .te-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-right:.2rem}
+.tool-extra span:not(.te-label):not(.lang-note):not(.te-break):not(.lang-name){font-size:.78rem;color:var(--muted);border:1px solid var(--panel-brd);background:var(--panel);padding:.38rem .72rem;border-radius:8px}
+.tool-extra span.lang-name{font-family:var(--font-d);font-weight:600;font-size:.82rem;color:var(--text);border:1px solid rgba(34,211,238,.55);background:var(--cyan-soft);padding:.38rem .78rem;border-radius:8px}
+.tool-extra .lang-note{flex:1 1 28rem;min-width:min(100%,18rem);font-size:.78rem;line-height:1.35;color:var(--muted)}
+.tool-extra .te-break{flex-basis:100%;height:0}
 .logo-tile svg{height:46px;width:46px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 /* CASE CARDS (volumen/alcance) */
 .casegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;margin-top:.4rem}
@@ -752,7 +755,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <div class="cards">
       <div class="card" data-r="3"><div class="num">01</div><h3>Paid Media &amp; SEM</h3><div class="sub">Google · Meta · LinkedIn · TikTok</div><p data-i18n="svc.p1">Estrategia cross-channel y ejecución de campañas de alto presupuesto: Search, Performance Max, Shopping, Display, Video, Discovery y Remarketing hacia tu CPA/ROAS objetivo.</p></div>
       <div class="card" data-r="4"><div class="num">02</div><h3>Tracking &amp; Data</h3><div class="sub">GTM · Server-Side · Conversion API</div><p data-i18n="svc.p2">Medición precisa y a prueba de cookies. Data Layer, tracking server-side y CAPI para que cada peso invertido sea atribuible al resultado de negocio.</p></div>
-      <div class="card" data-r="5"><div class="num">03</div><h3 data-i18n="svc.t3">Analítica &amp; Reportería</h3><div class="sub">GA4 · Looker Studio</div><p data-i18n="svc.p3">Dashboards automatizados y reportes ejecutivos que traducen datos en decisiones. Menos horas de reporte, más tiempo optimizando lo que mueve la aguja.</p></div>
+      <div class="card" data-r="5"><div class="num">03</div><h3 data-i18n="svc.t3">Analítica &amp; Reportería</h3><div class="sub">GA4 · Looker Studio · Zapier · Make</div><p data-i18n="svc.p3">Dashboards en Looker Studio y flujos con Zapier y Make para marketing: captura de leads hacia el CRM, alertas y reportería automática. Menos horas armando reportes, más tiempo optimizando.</p></div>
       <div class="card" data-r="6"><div class="num">04</div><h3>SEO &amp; CRO</h3><div class="sub" data-i18n="svc.s4">Orgánico · Técnico · Conversión</div><p data-i18n="svc.p4">Gestión de SEO técnico y orgánico —Search Console, arquitectura, contenido y velocidad— junto a optimización de conversión y auditorías para exprimir cada punto de rendimiento antes de escalar la inversión.</p></div>
     </div>
   </section>
@@ -765,7 +768,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="step" data-r="3"><div class="s-n">01</div><h3 data-i18n="method.t1">Auditoría</h3><p data-i18n="method.p1">Diagnóstico de cuenta, tracking y funnel. La medición debe ser sólida antes de invertir.</p></div>
       <div class="step" data-r="4"><div class="s-n">02</div><h3 data-i18n="method.t2">Estrategia</h3><p data-i18n="method.p2">Objetivos, KPIs, estructura de campañas y asignación de presupuesto por canal según ROI.</p></div>
       <div class="step" data-r="5"><div class="s-n">03</div><h3 data-i18n="method.t3">Ejecución</h3><p data-i18n="method.p3">Lanzamiento, testing y optimización continua basada en datos hacia el CPA/ROAS objetivo.</p></div>
-      <div class="step" data-r="6"><div class="s-n">04</div><h3 data-i18n="method.t4">Escala</h3><p data-i18n="method.p4">Reportería automatizada, insights accionables y scaling de lo que ya funciona.</p></div>
+      <div class="step" data-r="6"><div class="s-n">04</div><h3 data-i18n="method.t4">Escala</h3><p data-i18n="method.p4">Flujos en Zapier y Make para leads y reportería, con insights y scaling de lo que ya funciona.</p></div>
     </div>
   </section>
 
@@ -839,6 +842,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=elementor.com" alt="" onerror="this.style.display='none'"><span>Elementor</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=woocommerce.com" alt="" onerror="this.style.display='none'"><span>WooCommerce</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=sheets.google.com" alt="" onerror="this.style.display='none'"><span>Sheets</span></div>
+      <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=zapier.com" alt="" onerror="this.style.display='none'"><span>Zapier</span></div>
+      <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=make.com" alt="" onerror="this.style.display='none'"><span>Make</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=notion.so" alt="" onerror="this.style.display='none'"><span>Notion</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=asana.com" alt="" onerror="this.style.display='none'"><span>Asana</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=trello.com" alt="" onerror="this.style.display='none'"><span>Trello</span></div>
@@ -846,7 +851,9 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=figma.com" alt="" onerror="this.style.display='none'"><span>Figma</span></div>
     </div>
     <div class="tool-extra" data-r="4">
-      <span class="te-label" data-i18n="tools.also">También</span><span>HTML5</span><span>CSS</span><span>JavaScript</span><span>Performance Max</span><span>Merchant Center</span><span>Conversion API</span><span>Server-Side Tracking</span><span>Data Layer</span><span data-i18n="tools.seo">SEO técnico</span><span>CRO</span>
+      <span class="te-label" data-i18n="tools.lang.k">Lenguajes</span><span class="lang-name">JavaScript</span><span class="lang-name">Python</span><span class="lang-note" data-i18n="tools.lang">Conocimiento y uso práctico en front-end, scripts, medición y etiquetado (GTM, data layer) y automatizaciones.</span>
+      <span class="te-break" aria-hidden="true"></span>
+      <span class="te-label" data-i18n="tools.also">También</span><span>HTML5</span><span>CSS</span><span>Performance Max</span><span>Merchant Center</span><span>Conversion API</span><span>Server-Side Tracking</span><span>Data Layer</span><span data-i18n="tools.seo">SEO técnico</span><span>CRO</span>
     </div>
   </section>
 
@@ -859,7 +866,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       </div>
       <div class="diff-list">
         <div class="diff-item" data-r="3"><div class="ic">◆</div><div><b>Tracking server-side + CAPI</b><span data-i18n="diff.d1">Recupero conversiones perdidas post-cookies — impacto directo en el margen del cliente.</span></div></div>
-        <div class="diff-item" data-r="4"><div class="ic">◆</div><div><b data-i18n="diff.t2">Dashboards automatizados</b><span data-i18n="diff.d2">Reportería ejecutiva en Looker Studio que ahorra horas y clarifica decisiones.</span></div></div>
+        <div class="diff-item" data-r="4"><div class="ic">◆</div><div><b data-i18n="diff.t2">Dashboards y flujos</b><span data-i18n="diff.d2">Looker Studio para la lectura ejecutiva; Zapier y Make para marketing, captura de leads y reportería.</span></div></div>
         <div class="diff-item" data-r="5"><div class="ic">◆</div><div><b data-i18n="diff.t3">Liderazgo multi-cuenta</b><span data-i18n="diff.d3">Coordino equipos y decenas de cuentas activas sin perder el detalle ni la calidad.</span></div></div>
         <div class="diff-item" data-r="6"><div class="ic">◆</div><div><b data-i18n="diff.t4">Decisiones con datos</b><span data-i18n="diff.d4">Cada movimiento de presupuesto se justifica con KPIs, no con corazonadas.</span></div></div>
       </div>
@@ -1090,7 +1097,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "svc.p1":"Cross-channel strategy and execution of high-budget campaigns: Search, Performance Max, Shopping, Display, Video, Discovery and Remarketing toward your target CPA/ROAS.",
     "svc.t3":"Analytics & Reporting",
     "svc.p2":"Accurate, cookie-resilient measurement. Data Layer, server-side tracking and CAPI so every peso invested can be attributed to a business result.",
-    "svc.p3":"Automated dashboards and executive reports that turn data into decisions. Fewer hours reporting, more time optimizing what moves the needle.",
+    "svc.p3":"Looker Studio dashboards and Zapier and Make flows for marketing: lead capture into the CRM, alerts and automated reporting. Fewer hours building reports, more time optimizing.",
     "svc.s4":"Organic · Technical · Conversion",
     "svc.p4":"Technical and organic SEO management — Search Console, architecture, content and speed — plus conversion rate optimization and audits to get more from every point of performance before scaling spend.",
     "method.k":"How I work",
@@ -1102,7 +1109,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "method.t3":"Execution",
     "method.p3":"Launch, testing and ongoing data-driven optimization toward the target CPA/ROAS.",
     "method.t4":"Scale",
-    "method.p4":"Automated reporting, actionable insights and scaling what already works.",
+    "method.p4":"Zapier and Make flows for leads and reporting, with insights and scaling what already works.",
     "ind.k":"Experience",
     "ind.h":"Industries with very<br>different <span class=\"grad\">conversion logic.</span>",
     "ind.p1":"High-ticket industrial machinery and B2B: long sales cycles, qualified lead gen and measurement through to close.",
@@ -1121,13 +1128,15 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "web.built":"Built with",
     "tools.k":"Tools",
     "tools.h":"Technical stack.",
+    "tools.lang.k":"Languages",
+    "tools.lang":"Practical knowledge and use in front-end, scripts, measurement and tagging (GTM, data layer) and automations.",
     "tools.also":"Also",
     "tools.seo":"Technical SEO",
     "diff.k":"My differentiator",
     "diff.q":"I don't only launch campaigns: I build the <span class=\"grad\">measurement infrastructure</span> that makes it possible to scale.",
     "diff.d1":"I recover conversions lost after cookie restrictions — a direct impact on the client's margin.",
-    "diff.t2":"Automated dashboards",
-    "diff.d2":"Executive reporting in Looker Studio that saves hours and clarifies decisions.",
+    "diff.t2":"Dashboards and flows",
+    "diff.d2":"Looker Studio for the executive read; Zapier and Make for marketing, lead capture and reporting.",
     "diff.t3":"Multi-account leadership",
     "diff.d3":"I coordinate teams and dozens of active accounts without losing detail or quality.",
     "diff.t4":"Data-backed decisions",

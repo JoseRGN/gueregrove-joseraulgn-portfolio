@@ -195,6 +195,11 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .mtrack{width:min(100%,58px);flex:1;min-height:0;display:flex;align-items:flex-end;background:rgba(120,160,255,.1);border-radius:9px;overflow:hidden}
 .mfill{width:100%;height:var(--h);transform:scaleY(1);transform-origin:bottom;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#34e5b0,#22d3ee);transition:transform .95s cubic-bezier(.2,.7,.2,1)}
 .mcol.peak .mfill{background:linear-gradient(180deg,#7af0c4,#22d3ee)}
+.mfill.inv{background:linear-gradient(180deg,#818cf8,#38bdf8)}
+.invest{margin-top:.8rem}
+.invest .mchart{height:200px}
+.hlines{display:flex;flex-direction:column;gap:.35rem;margin-top:.7rem}
+.hlines .longline{margin-top:0}
 .mm{font-family:var(--font-d);font-weight:600;font-size:.72rem;text-align:center}
 .ms{font-size:.64rem;color:var(--muted);text-align:center;line-height:1.2}
 .share{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:.55rem 0 .3rem}
@@ -545,7 +550,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="kpi"><b data-i18n="case.jy.k1n">$35.783.020</b><span data-i18n="case.jy.k1">ventas netas WooCommerce · 1 ago–15 dic 2026</span></div>
       <div class="kpi"><b data-i18n="case.jy.k2n">$36.663.051</b><span data-i18n="case.jy.k2">ventas brutas · 216 pedidos · 262 artículos</span></div>
       <div class="kpi"><b data-i18n="case.jy.k3n">59,5%</b><span data-i18n="case.jy.k3">Google (anuncios + orgánico + app) de las ventas online</span></div>
-      <div class="kpi"><b data-i18n="case.jy.n">31,85×</b><span data-i18n="case.jy.f">ROAS · 3 campañas PMax · 15 nov–14 dic 2026</span></div>
+      <div class="kpi"><b data-i18n="case.jy.n">9,66×</b><span data-i18n="case.jy.f">retorno real · ventas de la tienda por $1 en Google Ads · 1 ago–15 dic 2026</span></div>
     </div>
     <div class="gcase" data-r="4">
       <article class="adcase">
@@ -658,6 +663,38 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
         </details>
       </article>
     </div>
+    <article class="sales-card invest" data-r="5" data-chart="invest">
+      <h3 data-i18n="case.jy.ih">Inversión y retorno real</h3>
+      <p class="fine" data-i18n="case.jy.is">Google Ads · 1 ago – 15 dic 2026 · la altura es la inversión del mes</p>
+      <div class="mchart" role="img" aria-label="Inversión en Google Ads y retorno real por mes" data-i18n-aria="case.jy.iaria">
+        <div class="mcol"><span class="mv" data-i18n="case.jy.i.ago">$840.408</span><div class="mtrack"><div class="mfill inv" style="--h:97.2%"></div></div><span class="mm" data-i18n="case.jy.mo.ago">Ago</span><span class="ms" data-i18n="case.jy.rx.ago">3,85×</span></div>
+        <div class="mcol"><span class="mv" data-i18n="case.jy.i.sep">$712.083</span><div class="mtrack"><div class="mfill inv" style="--h:82.4%"></div></div><span class="mm" data-i18n="case.jy.mo.sep">Sep</span><span class="ms" data-i18n="case.jy.rx.sep">7,26×</span></div>
+        <div class="mcol"><span class="mv" data-i18n="case.jy.i.oct">$692.510</span><div class="mtrack"><div class="mfill inv" style="--h:80.1%"></div></div><span class="mm" data-i18n="case.jy.mo.oct">Oct</span><span class="ms" data-i18n="case.jy.rx.oct">16,19×</span></div>
+        <div class="mcol"><span class="mv" data-i18n="case.jy.i.nov">$864.684</span><div class="mtrack"><div class="mfill inv" style="--h:100%"></div></div><span class="mm" data-i18n="case.jy.mo.nov">Nov</span><span class="ms" data-i18n="case.jy.rx.nov">7,86×</span></div>
+        <div class="mcol"><span class="mv" data-i18n="case.jy.i.dec">$593.615</span><div class="mtrack"><div class="mfill inv" style="--h:68.7%"></div></div><span class="mm" data-i18n="case.jy.mo.dec">Dic al 15</span><span class="ms" data-i18n="case.jy.rx.dec">15,79×</span></div>
+      </div>
+      <div class="hlines">
+        <p class="longline" data-i18n="case.jy.ret">Retorno real 9,66x: cada $1 invertido en Google Ads se acompañó de $9,66 en ventas de la tienda</p>
+        <p class="obj" data-i18n="case.jy.pct">La inversión publicitaria fue el 10,3% de las ventas</p>
+        <p class="fine" data-i18n="case.jy.rnote">Retorno calculado con ventas netas reales de WooCommerce, no con conversiones reportadas por la plataforma.</p>
+      </div>
+      <details class="fold">
+        <summary data-i18n="case.jy.iopen">Ver tabla de inversión y retorno</summary>
+        <div class="wrapx">
+          <table class="dtable">
+            <thead><tr><th data-i18n="case.jy.th.m">Mes</th><th data-i18n="case.jy.th.inv">Inversión Google Ads</th><th data-i18n="case.jy.th.v">Ventas netas</th><th data-i18n="case.jy.th.ret">Retorno real</th></tr></thead>
+            <tbody data-i18n-html="case.jy.itbody">
+              <tr><td>Agosto 2026</td><td>$840.408</td><td>$3.234.020</td><td>3,85×</td></tr>
+              <tr><td>Septiembre 2026</td><td>$712.083</td><td>$5.170.725</td><td>7,26×</td></tr>
+              <tr><td>Octubre 2026</td><td>$692.510</td><td>$11.208.820</td><td>16,19×</td></tr>
+              <tr><td>Noviembre 2026</td><td>$864.684</td><td>$6.799.010</td><td>7,86×</td></tr>
+              <tr><td>Diciembre 2026 (al 15)</td><td>$593.615</td><td>$9.370.645</td><td>15,79×</td></tr>
+              <tr class="tot"><td>Total</td><td>$3.703.301</td><td>$35.783.020</td><td>9,66×</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </article>
     <article class="adcase" data-r="6">
       <div class="adcase-h"><div><h3>Academia Internacional</h3><span class="rubro" data-i18n="case.ai.r">Educación / Políticas publicitarias</span></div><span class="plat">Google Ads</span></div>
       <p class="reline"><span class="mark" aria-hidden="true">✓</span><span data-i18n="case.ai.hi">Campañas reactivadas</span></p>
@@ -953,8 +990,28 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.k3":"Google (ads + organic + app) of online sales",
     "case.jy.r":"Jewelry · online retail",
     "case.jy.o":"Three Performance Max campaigns, from 15 November to 14 December 2026. Sales figures are from the WooCommerce report for 1 August to 15 December 2026.",
-    "case.jy.n":"31.85×",
-    "case.jy.f":"ROAS · 3 PMax campaigns · Nov 15–Dec 14, 2026",
+    "case.jy.n":"9.66×",
+    "case.jy.f":"real return · store sales per $1 in Google Ads · Aug 1–Dec 15, 2026",
+    "case.jy.ih":"Investment and real return",
+    "case.jy.is":"Google Ads · Aug 1 – Dec 15, 2026 · bar height is that month’s spend",
+    "case.jy.iaria":"Google Ads spend and real return by month",
+    "case.jy.i.ago":"CLP 840,408",
+    "case.jy.i.sep":"CLP 712,083",
+    "case.jy.i.oct":"CLP 692,510",
+    "case.jy.i.nov":"CLP 864,684",
+    "case.jy.i.dec":"CLP 593,615",
+    "case.jy.rx.ago":"3.85×",
+    "case.jy.rx.sep":"7.26×",
+    "case.jy.rx.oct":"16.19×",
+    "case.jy.rx.nov":"7.86×",
+    "case.jy.rx.dec":"15.79×",
+    "case.jy.ret":"Real return 9.66x: every $1 in Google Ads was matched by $9.66 in store sales",
+    "case.jy.pct":"Ad spend was 10.3% of sales",
+    "case.jy.rnote":"Return calculated with actual WooCommerce net sales, not platform-reported conversions.",
+    "case.jy.iopen":"View investment and return table",
+    "case.jy.th.inv":"Google Ads spend",
+    "case.jy.th.ret":"Real return",
+    "case.jy.itbody":"<tr><td>August 2026</td><td>CLP 840,408</td><td>CLP 3,234,020</td><td>3.85×</td></tr><tr><td>September 2026</td><td>CLP 712,083</td><td>CLP 5,170,725</td><td>7.26×</td></tr><tr><td>October 2026</td><td>CLP 692,510</td><td>CLP 11,208,820</td><td>16.19×</td></tr><tr><td>November 2026</td><td>CLP 864,684</td><td>CLP 6,799,010</td><td>7.86×</td></tr><tr><td>December 2026 (through the 15th)</td><td>CLP 593,615</td><td>CLP 9,370,645</td><td>15.79×</td></tr><tr class=\"tot\"><td>Total</td><td>CLP 3,703,301</td><td>CLP 35,783,020</td><td>9.66×</td></tr>",
     "case.jy.a1":"Performance Max campaigns for Joyas Patricio Lillo",
     "case.jy.a2":"Google Ads overview for Joyas Patricio Lillo",
     "case.jy.a3":"Performance Max campaign summary for Joyas Patricio Lillo",

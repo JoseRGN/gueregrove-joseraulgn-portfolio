@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
-try{ if(localStorage.getItem('jrg-portfolio-lang')==='en') document.documentElement.setAttribute('data-lang-pending','en'); }catch(e){}
+try{
+  var q=new URLSearchParams(location.search).get('lang');
+  var lang=(q==='en'||q==='es')?q:localStorage.getItem('jrg-portfolio-lang');
+  if(lang==='en') document.documentElement.setAttribute('data-lang-pending','en');
+}catch(e){}
 </script>
 <title data-i18n="meta.title">José R. Güerere — Portafolio · Senior Paid Media & SEM Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +73,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .cover .tags{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.55rem;max-width:70ch}
 .cover .tags span{font-size:.8rem;letter-spacing:.04em;color:var(--muted);border:1px solid var(--panel-brd);background:var(--panel);padding:.45rem .85rem;border-radius:999px;backdrop-filter:blur(6px)}
 .cover .foot{margin-top:2.4rem;color:var(--muted-2);font-size:.9rem;letter-spacing:.04em;display:flex;gap:1.8rem;flex-wrap:wrap}
-.cover .foot b{color:var(--text);font-weight:600;font-family:var(--font-d)}
+.cover .foot b{color:var(--text);font-weight:600;font-family:var(--font-d);white-space:nowrap}
 
 /* STAT GRID */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:.6rem}
@@ -84,7 +88,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .prow{display:grid;grid-template-columns:1fr auto 1.5fr;align-items:center;gap:2rem;padding:1.35rem 2.1rem;border-bottom:1px solid var(--panel-brd)}
 .prow:last-child{border-bottom:none}
 .prow .pn{font-family:var(--font-d);font-weight:600;font-size:clamp(1.05rem,1.7vw,1.45rem)}
-.prow .pa{font-family:var(--font-d);font-weight:700;font-size:clamp(1.4rem,2.8vw,2.2rem);justify-self:end;color:var(--cyan)}
+.prow .pa{font-family:var(--font-d);font-weight:700;font-size:clamp(1.4rem,2.8vw,2.2rem);justify-self:end;color:var(--cyan);display:flex;flex-direction:column;align-items:flex-end;gap:.18rem;line-height:1.05}
+.prow .pa small{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .prow .pm{color:var(--muted);font-size:clamp(.8rem,1.05vw,.95rem);text-align:right}
 .ptotal{margin-top:1.2rem;color:var(--muted);font-size:clamp(.9rem,1.2vw,1.08rem)}
 .ptotal b{color:var(--text)}
@@ -172,6 +177,9 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .adcase .rubro{display:block;margin-top:.18rem;color:var(--cyan-2);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase}
 .plat{flex-shrink:0;font-family:var(--font-d);font-weight:600;font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--panel-brd);background:var(--cyan-soft);border-radius:999px;padding:.28rem .55rem;white-space:nowrap}
 .adcase .obj{color:var(--muted);font-size:.82rem;line-height:1.45}
+.car{display:flex;flex-direction:column;gap:.32rem}
+.car p{color:var(--muted);font-size:.78rem;line-height:1.42}
+.car b,.fig .rl{display:inline;color:var(--cyan);font-family:var(--font-d);font-weight:600;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;margin-right:.38rem}
 .fig{display:flex;flex-wrap:wrap;gap:.2rem .65rem;align-items:baseline}
 .fig b{font-family:var(--font-d);font-weight:700;font-size:1.2rem;line-height:1;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fig span{color:var(--muted);font-size:.76rem;line-height:1.35}
@@ -195,6 +203,9 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .mchart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;align-items:end;height:248px;margin-top:.7rem}
 .mcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;gap:.28rem}
 .mv{font-family:var(--font-d);font-weight:600;font-size:.68rem;line-height:1.15;text-align:center;color:var(--text)}
+.mv small,.kpi small,.fig small,.stat .l small{display:block;margin-top:.18rem;font-weight:500;font-size:.62rem;color:var(--muted-2);letter-spacing:.02em}
+.kpi small{font-size:.68rem;margin-top:.28rem}
+.fxnote{margin-top:.55rem;color:var(--muted-2);font-size:.76rem;line-height:1.4}
 .mtrack{width:min(100%,58px);flex:1;min-height:0;display:flex;align-items:flex-end;background:rgba(120,160,255,.1);border-radius:9px;overflow:hidden}
 .mfill{width:100%;height:var(--h);transform:scaleY(1);transform-origin:bottom;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#34e5b0,#22d3ee);transition:transform .95s cubic-bezier(.2,.7,.2,1)}
 .mcol.peak .mfill{background:linear-gradient(180deg,#7af0c4,#22d3ee)}
@@ -303,6 +314,14 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .contact .links a .ic{color:var(--cyan);width:1.4em;text-align:center}
 .tagline{margin-top:2.2rem;font-family:var(--font-d);font-weight:700;font-size:clamp(1.3rem,2.8vw,2rem)}
 
+/* CERTIFICATIONS */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:.5rem}
+.cert{background:var(--panel);border:1px solid var(--panel-brd);border-radius:18px;padding:1.8rem 1.7rem;backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.cert .mark{width:36px;height:36px;border-radius:10px}
+.cert h3{font-family:var(--font-d);font-weight:600;font-size:clamp(1.05rem,1.5vw,1.28rem);line-height:1.2}
+.cert p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.cert .until{margin-top:auto;color:var(--cyan);font-family:var(--font-d);font-weight:600;font-size:.82rem;letter-spacing:.03em}
+
 /* CHROME */
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--grad);z-index:20;width:0;transition:width .45s ease}
 .hud{position:fixed;z-index:20;bottom:1.3rem;right:1.5rem;display:flex;align-items:center;gap:.55rem}
@@ -328,8 +347,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lang-switch{position:fixed;z-index:21;top:1.12rem;right:1.5rem;display:flex;padding:3px;gap:2px;border-radius:11px;border:1px solid var(--panel-brd);background:var(--panel);backdrop-filter:blur(8px)}
 .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;font-size:.78rem;letter-spacing:.06em;min-width:38px;height:32px;padding:0 .55rem;border-radius:8px;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--cyan-soft);color:var(--cyan)}
-.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ptable,.bars,.lead-card ul,.mchart{min-width:0}
-.stat,.card,.step,.ind,.lead-card,.casecard,.adcase,.kpi,.copycard,.proj,.logo-tile,.diff-cols>*,.barrow,.barrow>*,.prow,.prow>*{min-width:0}
+.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ptable,.bars,.lead-card ul,.mchart,.certs{min-width:0}
+.stat,.card,.step,.ind,.lead-card,.casecard,.adcase,.kpi,.copycard,.proj,.logo-tile,.diff-cols>*,.barrow,.barrow>*,.prow,.prow>*,.cert{min-width:0}
 .casecard h3,.proj h3,.card h3,.prow .pn,.barrow .bl,.big-quote{overflow-wrap:anywhere}
 .btn,.counter{flex-shrink:0}
 @media(hover:hover) and (pointer:fine){
@@ -342,7 +361,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .featured img{max-height:480px}
 }
 @media(max-width:860px){
-  .stats,.stats.four,.inds,.diff-cols,.lead-cols{grid-template-columns:1fr 1fr}
+  .stats,.stats.four,.inds,.diff-cols,.lead-cols,.certs{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .cards{grid-template-columns:1fr}
   .logo-wall{grid-template-columns:repeat(4,1fr)}
@@ -389,10 +408,10 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .cover .tags{margin-top:.35rem;gap:.4rem}
   .cover .foot{margin-top:.3rem;gap:.7rem 1rem}
   .stat{padding:1rem .95rem}
-  .card,.step,.lead-card,.ind{padding:1rem .95rem}
+  .card,.step,.lead-card,.ind,.cert{padding:1rem .95rem}
 }
 @media(max-width:540px){
-  .stats,.stats.four,.inds,.steps,.lead-cols,.diff-cols{grid-template-columns:1fr}
+  .stats,.stats.four,.inds,.steps,.lead-cols,.diff-cols,.certs{grid-template-columns:1fr}
   .diff-cols{gap:1.25rem}
   .logo-wall{grid-template-columns:repeat(3,1fr);gap:1.35rem .7rem}
   .kpis{grid-template-columns:1fr}
@@ -422,12 +441,12 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <h1 data-r="2">José R.<br><span class="grad">Güerere</span></h1>
     <p class="role" data-r="3"><b>Senior Paid Media &amp; SEM Manager</b> — <span data-i18n="cover.line">Resultados medibles en Google Ads, Meta Ads y LinkedIn Ads.</span></p>
     <div class="tags" data-r="4">
-      <span>Google Ads</span><span>Meta Ads</span><span>LinkedIn Ads</span><span>TikTok Ads</span><span>GA4</span><span>Server-Side Tracking</span><span>Looker Studio</span><span>SEO</span><span>CRO</span><span data-i18n="cover.tag">Liderazgo de equipos</span>
+      <span>Google Ads</span><span>Meta Ads</span><span>LinkedIn Ads</span><span>TikTok Ads</span><span>GA4</span><span>GTM</span><span>HubSpot</span><span>Zapier · Make</span><span data-i18n="cover.tag">Liderazgo de equipos</span>
     </div>
     <div class="foot" data-r="5">
       <span><b>+50</b> <span data-i18n="cover.f1">cuentas gestionadas</span></span>
       <span><b>+8</b> <span data-i18n="cover.f2">industrias</span></span>
-      <span><b>+$515M CLP</b> <span data-i18n="cover.f3">/ año en gestión</span></span>
+      <span><b data-i18n="cover.n3">+$515M CLP</b> <span data-i18n="cover.f3">/ año · ≈ US$540K</span></span>
       <span><b>−68%</b> <span data-i18n="cover.f4">CPL en el mejor caso</span></span>
     </div>
   </section>
@@ -437,7 +456,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <span class="kicker" data-r="1" data-i18n="about.k">Quién soy</span>
     <h2 data-r="2" data-i18n-html="about.h">Estrategia, datos y<br>ejecución en <span class="grad">un solo perfil.</span></h2>
     <p class="body" data-r="3" data-i18n="about.p1">Soy Senior Paid Media / SEM Manager especializado en campañas de alto presupuesto para empresas B2B y B2C. Combino la visión estratégica de un growth lead con la ejecución técnica de un especialista en tracking y analítica.</p>
-    <p class="body" data-r="4" style="margin-top:1rem" data-i18n="about.p2">He administrado decenas de cuentas en paralelo across industrias muy distintas —de maquinaria industrial a ecommerce— priorizando siempre las acciones de mayor impacto sobre el tiempo invertido.</p>
+    <p class="body" data-r="4" style="margin-top:1rem" data-i18n="about.p2">He administrado decenas de cuentas en paralelo en industrias muy distintas —de maquinaria industrial a ecommerce— priorizando siempre las acciones de mayor impacto sobre el tiempo invertido.</p>
     <p class="body" data-r="5" style="margin-top:1rem;color:var(--text)" data-i18n-html="about.p3"><b>Mi diferencial:</b> cierro el círculo completo, desde la estrategia de medios hasta la infraestructura de medición que permite escalar con confianza.</p>
   </section>
 
@@ -450,7 +469,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
         <div class="ic">◈</div>
         <h3 data-i18n="lead.t1">Gestión de equipos</h3>
         <ul>
-          <li data-i18n="lead.l1">Coordino community managers, diseñadores y analistas across decenas de cuentas activas en simultáneo.</li>
+          <li data-i18n="lead.l1">Coordino community managers, diseñadores y analistas en decenas de cuentas activas en simultáneo.</li>
           <li data-i18n="lead.l2">Lidero técnicamente al equipo de paid media: estándares, revisión de campañas y buenas prácticas.</li>
           <li data-i18n="lead.l3">Traduzco objetivos de negocio en tareas claras y priorizadas para cada rol del equipo.</li>
           <li data-i18n="lead.l4">Interlocutor directo con clientes: alineo expectativas y presento resultados a nivel ejecutivo.</li>
@@ -461,7 +480,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
         <h3 data-i18n="lead.t2">Resolución de problemas</h3>
         <ul>
           <li data-i18n="lead.l5">Diagnostico caídas de conversión y costos fuera de rango, y ejecuto el plan de recuperación.</li>
-          <li data-i18n="lead.l6">Resuelvo quiebres de tracking: conversiones no registradas, pixeles y CAPI, atribución rota.</li>
+          <li data-i18n="lead.l6">Resuelvo quiebres de medición: conversiones no registradas en GA4 o GTM, data layer incompleto y atribución que no cuadra con las ventas reales.</li>
           <li data-i18n="lead.l7">Desbloqueo cuentas: métodos de pago, verificación de anunciante, políticas y rechazos.</li>
           <li data-i18n="lead.l8">Decido bajo presión con datos: qué pausar, qué escalar y dónde reasignar presupuesto.</li>
         </ul>
@@ -475,10 +494,10 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <h2 data-r="2" data-i18n-html="scale.h">Números que respaldan<br>el <span class="grad">criterio.</span></h2>
     <div class="stats">
       <div class="stat" data-r="3"><div class="n grad">+50</div><div class="l" data-i18n="scale.s1">Cuentas publicitarias gestionadas en Meta &amp; Google</div></div>
-      <div class="stat" data-r="4"><div class="n grad">+$515M</div><div class="l" data-i18n="scale.s2">CLP en inversión anual gestionada (~US$540K)</div></div>
+      <div class="stat" data-r="4"><div class="n grad" data-i18n="scale.n2">+$515M</div><div class="l" data-i18n="scale.s2">CLP en inversión anual gestionada (~US$540K)</div></div>
       <div class="stat" data-r="5"><div class="n grad">+8</div><div class="l" data-i18n="scale.s3">Industrias: salud, retail, ecommerce, industrial, B2B</div></div>
     </div>
-    <p class="pnote" data-r="6" style="margin-top:1.4rem" data-i18n="scale.note">Presupuesto publicitario gestionado · estimado a partir de planificación interna.</p>
+    <p class="pnote" data-r="6" style="margin-top:1.4rem" data-i18n="scale.note">Presupuesto publicitario gestionado · estimado a partir de planificación interna. Equivalencias en USD a ~$954 CLP/USD.</p>
   </section>
 
   <!-- 5 · PLATAFORMAS -->
@@ -486,12 +505,13 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <span class="kicker" data-r="1" data-i18n="plat.k">Inversión mensual gestionada</span>
     <h2 data-r="2" data-i18n-html="plat.h">Multi-plataforma,<br>a <span class="grad">escala.</span></h2>
     <div class="ptable" data-r="3">
-      <div class="prow"><span class="pn">Google Ads</span><span class="pa" data-i18n="plat.ga">~$24,8M</span><span class="pm" data-i18n="plat.gm">36 cuentas · Search · PMax · Shopping</span></div>
-      <div class="prow"><span class="pn">Meta Ads</span><span class="pa" data-i18n="plat.ma">~$16,9M</span><span class="pm" data-i18n="plat.mm">25 cuentas · Advantage+ · Lead Gen</span></div>
-      <div class="prow"><span class="pn">TikTok Ads</span><span class="pa" data-i18n="plat.ta">~$2,0M</span><span class="pm" data-i18n="plat.tm">Awareness · Tráfico · Conversión</span></div>
-      <div class="prow"><span class="pn">LinkedIn Ads</span><span class="pa" data-i18n="plat.la">~$1,2M</span><span class="pm" data-i18n="plat.lm">Lead Gen B2B de alto valor</span></div>
+      <div class="prow"><span class="pn">Google Ads</span><span class="pa"><span data-i18n="plat.ga">~$24,8M</span><small data-i18n="plat.gau">~US$26K</small></span><span class="pm" data-i18n="plat.gm">36 cuentas · Search · PMax · Shopping</span></div>
+      <div class="prow"><span class="pn">Meta Ads</span><span class="pa"><span data-i18n="plat.ma">~$16,9M</span><small data-i18n="plat.mau">~US$18K</small></span><span class="pm" data-i18n="plat.mm">25 cuentas · Advantage+ · Lead Gen</span></div>
+      <div class="prow"><span class="pn">TikTok Ads</span><span class="pa"><span data-i18n="plat.ta">~$2,0M</span><small data-i18n="plat.tau">~US$2,1K</small></span><span class="pm" data-i18n="plat.tm">Awareness · Tráfico · Conversión</span></div>
+      <div class="prow"><span class="pn">LinkedIn Ads</span><span class="pa"><span data-i18n="plat.la">~$1,2M</span><small data-i18n="plat.lau">~US$1,3K</small></span><span class="pm" data-i18n="plat.lm">Lead Gen B2B de alto valor</span></div>
     </div>
-    <p class="ptotal" data-r="4" data-i18n-html="plat.total">≈ <b>$43M CLP / mes</b> en gestión activa across 4 plataformas · cifras en CLP.</p>
+    <p class="ptotal" data-r="4" data-i18n-html="plat.total">≈ <b>$43M CLP / mes</b> (~US$45K) en gestión activa en 4 plataformas · cifras en CLP.</p>
+    <p class="fxnote" data-r="5" data-i18n="plat.fx">Equivalencias aproximadas a ~$954 CLP/USD.</p>
   </section>
 
   <!-- 6 · CASOS DE ÉXITO · META ADS -->
@@ -501,10 +521,13 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <div class="case-board" data-r="3">
       <article class="adcase">
         <div class="adcase-h"><div><h3>Develon Chile</h3><span class="rubro" data-i18n="case.dv.r">Maquinaria pesada</span></div><span class="plat">Meta Ads</span></div>
-        <p class="obj" data-i18n="case.dv.o">Anuncios de maquinaria pesada en Chile: stock de minicargadores, cargadores frontales y un concurso.</p>
-        <div class="fig"><b>$60M</b><span data-i18n="case.dv.f">CLP gestionados · 67,8M impresiones · 627K clics</span></div>
+        <div class="car">
+          <p><b data-i18n="case.ctx">Contexto</b><span data-i18n="case.dv.c">Maquinaria pesada en Chile: minicargadores, cargadores frontales y una promoción de compra.</span></p>
+          <p><b data-i18n="case.app">Enfoque</b><span data-i18n="case.dv.a">Meta Ads con stock, entrega inmediata y un concurso con viaje a Punta Cana.</span></p>
+        </div>
+        <div class="fig"><span class="rl" data-i18n="case.res">Resultado</span><b data-i18n="case.dv.n">$60M</b><span data-i18n="case.dv.f">CLP gestionados · ~US$63K · 67,8M impresiones · 627K clics</span></div>
         <div class="gallery" data-shots>
-          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/develon-minicargadores.webp" alt="Anuncio de minicargadores Develon Chile"></button>
+          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/develon-minicargadores.webp" alt="Anuncio de minicargadores Develon Chile" data-i18n-alt="case.dv.a2"></button>
           <div class="thumbs">
             <button type="button" class="shot"><img src="assets/images/casos/develon-minicargadores.webp" alt="Anuncio de minicargadores Develon Chile" data-i18n-alt="case.dv.a2" width="502" height="813"></button>
             <button type="button" class="shot"><img src="assets/images/casos/develon-cargadores.webp" alt="Anuncio de cargadores frontales Develon Chile" data-i18n-alt="case.dv.a3" width="502" height="615"></button>
@@ -515,10 +538,13 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       </article>
       <article class="adcase">
         <div class="adcase-h"><div><h3>SolarSol</h3><span class="rubro" data-i18n="case.ss.r">Toldos y cierres de terraza</span></div><span class="plat">Meta Ads</span></div>
-        <p class="obj" data-i18n="case.ss.o">Anuncios de toldos, mallas de sombra y cierres de terraza, con una oferta y piezas para colegios.</p>
-        <div class="fig"><b>−50%</b><span data-i18n="case.ss.f">CPL $3.167 → $1.616</span></div>
+        <div class="car">
+          <p><b data-i18n="case.ctx">Contexto</b><span data-i18n="case.ss.c">Cierres de terraza, toldos, mallas de sombra y una línea de energía solar.</span></p>
+          <p><b data-i18n="case.app">Enfoque</b><span data-i18n="case.ss.a">Meta Ads con 20% OFF en Santiago, piezas para colegios y un video de energía solar.</span></p>
+        </div>
+        <div class="fig"><span class="rl" data-i18n="case.res">Resultado</span><b>−50%</b><span data-i18n="case.ss.f">CPL $3.167 → $1.616 CLP · ~US$3,3 → ~US$1,7</span></div>
         <div class="gallery" data-shots>
-          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/solarsol-terraza.webp" alt="Anuncio de oferta en cierres de terraza SolarSol"></button>
+          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/solarsol-terraza.webp" alt="Anuncio de oferta en cierres de terraza SolarSol" data-i18n-alt="case.ss.a2"></button>
           <div class="thumbs">
             <button type="button" class="shot"><img src="assets/images/casos/solarsol-terraza.webp" alt="Anuncio de oferta en cierres de terraza SolarSol" data-i18n-alt="case.ss.a2" width="504" height="813"></button>
             <button type="button" class="shot"><img src="assets/images/casos/solarsol-colegios.webp" alt="Anuncio de toldos para colegios SolarSol" data-i18n-alt="case.ss.a3" width="500" height="704"></button>
@@ -529,10 +555,13 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       </article>
       <article class="adcase">
         <div class="adcase-h"><div><h3>iPhoneUp.cl</h3><span class="rubro" data-i18n="case.ip.r">Tienda de iPhone</span></div><span class="plat">Meta Ads</span></div>
-        <p class="obj" data-i18n="case.ip.o">Anuncios en video para una tienda de iPhone, con ofertas y disponibilidad de modelos.</p>
-        <div class="fig"><b data-i18n="case.ip.n">14,2M</b><span data-i18n="case.ip.f">CLP en ventas · 90 días</span></div>
+        <div class="car">
+          <p><b data-i18n="case.ctx">Contexto</b><span data-i18n="case.ip.c">Tienda de iPhone con stock desde el iPhone 11 hasta modelos más recientes.</span></p>
+          <p><b data-i18n="case.app">Enfoque</b><span data-i18n="case.ip.a">Videos en Meta Ads: regreso de la tienda, precios, parte de pago y modelos disponibles.</span></p>
+        </div>
+        <div class="fig"><span class="rl" data-i18n="case.res">Resultado</span><b data-i18n="case.ip.n">14,2M</b><span data-i18n="case.ip.f">CLP en ventas · ~US$15K · 90 días</span></div>
         <div class="gallery" data-shots>
-          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/iphoneup-volvimos.webp" alt="Video de iPhoneUp.cl en Meta Ads"></button>
+          <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/iphoneup-volvimos.webp" alt="Video de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a2"></button>
           <div class="thumbs">
             <button type="button" class="shot"><img src="assets/images/casos/iphoneup-volvimos.webp" alt="Video de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a2" width="502" height="813"></button>
             <button type="button" class="shot"><img src="assets/images/casos/iphoneup-locos.webp" alt="Video de oferta de iPhoneUp.cl en Meta Ads" data-i18n-alt="case.ip.a3" width="502" height="813"></button>
@@ -550,8 +579,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <span class="kicker" data-r="1" data-i18n="case.gg.k">Casos de éxito · Google Ads</span>
     <h2 data-r="2">Joyas Patricio Lillo<br><span class="grad">Performance Max.</span></h2>
     <div class="kpis" data-r="3">
-      <div class="kpi"><b data-i18n="case.jy.k1n">$35.783.020</b><span data-i18n="case.jy.k1">ventas netas WooCommerce · 1 ago–15 dic 2026</span></div>
-      <div class="kpi"><b data-i18n="case.jy.k2n">$36.663.051</b><span data-i18n="case.jy.k2">ventas brutas · 216 pedidos · 262 artículos</span></div>
+      <div class="kpi"><b data-i18n="case.jy.k1n">$35.783.020</b><small data-i18n="case.jy.k1u">~US$37.500</small><span data-i18n="case.jy.k1">ventas netas WooCommerce · 1 ago–15 dic 2026</span></div>
+      <div class="kpi"><b data-i18n="case.jy.k2n">$36.663.051</b><small data-i18n="case.jy.k2u">~US$38.400</small><span data-i18n="case.jy.k2">ventas brutas · 216 pedidos · 262 artículos</span></div>
       <div class="kpi"><b data-i18n="case.jy.k3n">59,5%</b><span data-i18n="case.jy.k3">Google (anuncios + orgánico + app) de las ventas online</span></div>
       <div class="kpi"><b data-i18n="case.jy.n">9,66×</b><span data-i18n="case.jy.f">retorno real · ventas de la tienda por $1 en Google Ads · 1 ago–15 dic 2026</span></div>
     </div>
@@ -561,7 +590,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
         <p class="obj" data-i18n="case.jy.o">Tres campañas Performance Max, del 15 de noviembre al 14 de diciembre de 2026. Las ventas son del informe de WooCommerce del 1 de agosto al 15 de diciembre de 2026.</p>
       </article>
       <div class="gallery land" data-shots>
-        <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/joyas-woo.webp" alt="Ventas WooCommerce de Joyas Patricio Lillo, agosto a diciembre 2026"></button>
+        <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/joyas-woo.webp" alt="Ventas WooCommerce de Joyas Patricio Lillo, agosto a diciembre 2026" data-i18n-alt="case.jy.a6"></button>
         <div class="thumbs">
           <button type="button" class="shot"><img src="assets/images/casos/joyas-woo.webp" alt="Ventas WooCommerce de Joyas Patricio Lillo, agosto a diciembre 2026" data-i18n-alt="case.jy.a6" width="1400" height="467"></button>
           <button type="button" class="shot"><img src="assets/images/casos/joyas-campanas.webp" alt="Campañas Performance Max de Joyas Patricio Lillo" data-i18n-alt="case.jy.a1" width="1400" height="305"></button>
@@ -575,7 +604,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <div class="sales" data-r="5">
       <article class="sales-card" data-chart="month">
         <h3 data-i18n="case.jy.mh">Ventas netas por mes</h3>
-        <p class="fine" data-i18n="case.jy.ms">1 ago – 15 dic 2026 · octubre fue 3,5× agosto</p>
+        <p class="fine" data-i18n="case.jy.ms">1 ago – 15 dic 2026 · octubre fue 3,5× agosto · cifras en CLP, USD en la tabla</p>
         <div class="mchart" role="img" aria-label="Ventas netas por mes de agosto a diciembre de 2026" data-i18n-aria="case.jy.chart.aria">
           <div class="mcol"><span class="mv" data-i18n="case.jy.b.ago">$3.234.020</span><div class="mtrack"><div class="mfill" style="--h:28.9%"></div></div><span class="mm" data-i18n="case.jy.mo.ago">Ago</span><span class="ms" data-i18n="case.jy.bo.ago">29 ped.</span></div>
           <div class="mcol"><span class="mv" data-i18n="case.jy.b.sep">$5.170.725</span><div class="mtrack"><div class="mfill" style="--h:46.1%"></div></div><span class="mm" data-i18n="case.jy.mo.sep">Sep</span><span class="ms" data-i18n="case.jy.bo.sep">31 ped.</span></div>
@@ -589,11 +618,11 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
             <table class="dtable">
               <thead><tr><th data-i18n="case.jy.th.m">Mes</th><th data-i18n="case.jy.th.v">Ventas netas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.a">Artículos</th></tr></thead>
               <tbody data-i18n-html="case.jy.mtbody">
-                <tr><td>Agosto 2026</td><td>$3.234.020</td><td>29</td><td>33</td></tr>
-                <tr><td>Septiembre 2026</td><td>$5.170.725</td><td>31</td><td>37</td></tr>
-                <tr><td>Octubre 2026</td><td>$11.208.820</td><td>54</td><td>75</td></tr>
-                <tr><td>Noviembre 2026</td><td>$6.799.010</td><td>45</td><td>52</td></tr>
-                <tr><td>Diciembre 2026 (al 15)</td><td>$9.370.645</td><td>57</td><td>65</td></tr>
+                <tr><td>Agosto 2026</td><td>$3.234.020 · ~US$3.400</td><td>29</td><td>33</td></tr>
+                <tr><td>Septiembre 2026</td><td>$5.170.725 · ~US$5.400</td><td>31</td><td>37</td></tr>
+                <tr><td>Octubre 2026</td><td>$11.208.820 · ~US$11.700</td><td>54</td><td>75</td></tr>
+                <tr><td>Noviembre 2026</td><td>$6.799.010 · ~US$7.100</td><td>45</td><td>52</td></tr>
+                <tr><td>Diciembre 2026 (al 15)</td><td>$9.370.645 · ~US$9.800</td><td>57</td><td>65</td></tr>
               </tbody>
             </table>
           </div>
@@ -601,13 +630,13 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       </article>
       <article class="sales-card" data-chart="channel">
         <h3 data-i18n="case.jy.ch">Participación por canal</h3>
-        <p class="fine" data-i18n="case.jy.cs">25–28 nov y 1–11 dic 2026 · $10.026.431 · 57 pedidos</p>
+        <p class="fine" data-i18n="case.jy.cs">25–28 nov y 1–11 dic 2026 · $10.026.431 (~US$10.500) · 57 pedidos</p>
         <div class="share" role="img" aria-label="Google 59,5 por ciento de las ventas online" data-i18n-aria="case.jy.share.aria">
           <div class="share-g" style="--g:59.5"><b data-i18n="case.jy.sh.g">59,5% Google</b></div>
           <div class="share-r" style="--g:40.5"><b data-i18n="case.jy.sh.r">40,5%</b></div>
         </div>
         <div class="ggroup">
-          <div class="gcap"><span data-i18n="case.jy.gcap">Google · anuncios + orgánico + app</span><span data-i18n="case.jy.gtot">$5.970.402 · 59,5%</span></div>
+          <div class="gcap"><span data-i18n="case.jy.gcap">Google · anuncios + orgánico + app</span><span data-i18n="case.jy.gtot">$5.970.402 · ~US$6.300 · 59,5%</span></div>
           <div class="bars tight">
             <div class="barrow"><span class="bl" data-i18n="case.jy.c.ads">Google Ads</span><div class="bar"><div class="bar-fill win" style="--w:48.4%" data-w="48.4"></div></div><span class="bv win" data-i18n="case.jy.c.adsv">48,4%</span></div>
             <div class="barrow"><span class="bl" data-i18n="case.jy.c.org">Orgánico Google</span><div class="bar"><div class="bar-fill win" style="--w:7.4%" data-w="7.4"></div></div><span class="bv win" data-i18n="case.jy.c.orgv">7,4%</span></div>
@@ -626,40 +655,40 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
           <summary data-i18n="case.jy.copen">Ver tablas por canal</summary>
           <div class="wrapx">
             <table class="dtable">
-              <caption data-i18n="case.jy.cap.c">Combinado · $10.026.431 · 57 pedidos</caption>
+              <caption data-i18n="case.jy.cap.c">Combinado · $10.026.431 (~US$10.500) · 57 pedidos</caption>
               <thead><tr><th data-i18n="case.jy.th.c">Canal</th><th data-i18n="case.jy.th.vs">Ventas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.s">% de ventas</th></tr></thead>
               <tbody data-i18n-html="case.jy.ctbody">
-                <tr><td>Google Ads</td><td>$4.857.734</td><td>31</td><td>48,4%</td></tr>
-                <tr><td>Directo</td><td>$3.447.741</td><td>17</td><td>34,4%</td></tr>
-                <tr><td>Orgánico Google</td><td>$738.905</td><td>3</td><td>7,4%</td></tr>
-                <tr><td>Facebook</td><td>$454.588</td><td>2</td><td>4,5%</td></tr>
-                <tr><td>Referido app Google</td><td>$373.763</td><td>2</td><td>3,7%</td></tr>
-                <tr><td>Instagram</td><td>$113.900</td><td>1</td><td>1,1%</td></tr>
-                <tr><td>Referido Bing</td><td>$39.800</td><td>1</td><td>0,4%</td></tr>
-                <tr class="tot"><td>Todo Google</td><td>$5.970.402</td><td></td><td>59,5%</td></tr>
+                <tr><td>Google Ads</td><td>$4.857.734 · ~US$5.100</td><td>31</td><td>48,4%</td></tr>
+                <tr><td>Directo</td><td>$3.447.741 · ~US$3.600</td><td>17</td><td>34,4%</td></tr>
+                <tr><td>Orgánico Google</td><td>$738.905 · ~US$775</td><td>3</td><td>7,4%</td></tr>
+                <tr><td>Facebook</td><td>$454.588 · ~US$480</td><td>2</td><td>4,5%</td></tr>
+                <tr><td>Referido app Google</td><td>$373.763 · ~US$390</td><td>2</td><td>3,7%</td></tr>
+                <tr><td>Instagram</td><td>$113.900 · ~US$120</td><td>1</td><td>1,1%</td></tr>
+                <tr><td>Referido Bing</td><td>$39.800 · ~US$42</td><td>1</td><td>0,4%</td></tr>
+                <tr class="tot"><td>Todo Google</td><td>$5.970.402 · ~US$6.300</td><td></td><td>59,5%</td></tr>
               </tbody>
             </table>
             <table class="dtable">
-              <caption data-i18n="case.jy.cap.n">25–28 nov 2026 · $2.627.743 · 18 pedidos</caption>
+              <caption data-i18n="case.jy.cap.n">25–28 nov 2026 · $2.627.743 (~US$2.800) · 18 pedidos</caption>
               <thead><tr><th data-i18n="case.jy.th.c">Canal</th><th data-i18n="case.jy.th.vs">Ventas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.s">% de ventas</th></tr></thead>
               <tbody data-i18n-html="case.jy.ntbody">
-                <tr><td>Google Ads (fuente Google)</td><td>$1.447.923</td><td>10</td><td>55,1%</td></tr>
-                <tr><td>Directo</td><td>$574.442</td><td>5</td><td>21,9%</td></tr>
-                <tr><td>Orgánico Google</td><td>$320.690</td><td>2</td><td>12,2%</td></tr>
-                <tr><td>Referido Facebook</td><td>$284.688</td><td>1</td><td>10,8%</td></tr>
+                <tr><td>Google Ads (fuente Google)</td><td>$1.447.923 · ~US$1.500</td><td>10</td><td>55,1%</td></tr>
+                <tr><td>Directo</td><td>$574.442 · ~US$600</td><td>5</td><td>21,9%</td></tr>
+                <tr><td>Orgánico Google</td><td>$320.690 · ~US$340</td><td>2</td><td>12,2%</td></tr>
+                <tr><td>Referido Facebook</td><td>$284.688 · ~US$300</td><td>1</td><td>10,8%</td></tr>
               </tbody>
             </table>
             <table class="dtable">
-              <caption data-i18n="case.jy.cap.d">1–11 dic 2026 · $7.398.688 · 39 pedidos</caption>
+              <caption data-i18n="case.jy.cap.d">1–11 dic 2026 · $7.398.688 (~US$7.800) · 39 pedidos</caption>
               <thead><tr><th data-i18n="case.jy.th.c">Canal</th><th data-i18n="case.jy.th.vs">Ventas</th><th data-i18n="case.jy.th.p">Pedidos</th><th data-i18n="case.jy.th.s">% de ventas</th></tr></thead>
               <tbody data-i18n-html="case.jy.dtbody">
-                <tr><td>Google Ads</td><td>$3.409.811</td><td>21</td><td>46,1%</td></tr>
-                <tr><td>Directo</td><td>$2.873.299</td><td>12</td><td>38,8%</td></tr>
-                <tr><td>Orgánico Google</td><td>$418.215</td><td>1</td><td>5,7%</td></tr>
-                <tr><td>Referido app Google</td><td>$373.763</td><td>2</td><td>5,1%</td></tr>
-                <tr><td>Referido Facebook</td><td>$169.900</td><td>1</td><td>2,3%</td></tr>
-                <tr><td>Instagram</td><td>$113.900</td><td>1</td><td>1,5%</td></tr>
-                <tr><td>Referido Bing</td><td>$39.800</td><td>1</td><td>0,5%</td></tr>
+                <tr><td>Google Ads</td><td>$3.409.811 · ~US$3.600</td><td>21</td><td>46,1%</td></tr>
+                <tr><td>Directo</td><td>$2.873.299 · ~US$3.000</td><td>12</td><td>38,8%</td></tr>
+                <tr><td>Orgánico Google</td><td>$418.215 · ~US$440</td><td>1</td><td>5,7%</td></tr>
+                <tr><td>Referido app Google</td><td>$373.763 · ~US$390</td><td>2</td><td>5,1%</td></tr>
+                <tr><td>Referido Facebook</td><td>$169.900 · ~US$180</td><td>1</td><td>2,3%</td></tr>
+                <tr><td>Instagram</td><td>$113.900 · ~US$120</td><td>1</td><td>1,5%</td></tr>
+                <tr><td>Referido Bing</td><td>$39.800 · ~US$42</td><td>1</td><td>0,5%</td></tr>
               </tbody>
             </table>
           </div>
@@ -668,7 +697,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     </div>
     <article class="sales-card invest" data-r="5" data-chart="invest">
       <h3 data-i18n="case.jy.ih">Inversión y retorno real</h3>
-      <p class="fine" data-i18n="case.jy.is">Google Ads · 1 ago – 15 dic 2026 · la altura es la inversión del mes</p>
+      <p class="fine" data-i18n="case.jy.is">Google Ads · 1 ago – 15 dic 2026 · la altura es la inversión del mes · cifras en CLP, USD en la tabla</p>
       <div class="mchart" role="img" aria-label="Inversión en Google Ads y retorno real por mes" data-i18n-aria="case.jy.iaria">
         <div class="mcol"><span class="mv" data-i18n="case.jy.i.ago">$840.408</span><div class="mtrack"><div class="mfill inv" style="--h:97.2%"></div></div><span class="mm" data-i18n="case.jy.mo.ago">Ago</span><span class="ms" data-i18n="case.jy.rx.ago">3,85×</span></div>
         <div class="mcol"><span class="mv" data-i18n="case.jy.i.sep">$712.083</span><div class="mtrack"><div class="mfill inv" style="--h:82.4%"></div></div><span class="mm" data-i18n="case.jy.mo.sep">Sep</span><span class="ms" data-i18n="case.jy.rx.sep">7,26×</span></div>
@@ -687,12 +716,12 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
           <table class="dtable">
             <thead><tr><th data-i18n="case.jy.th.m">Mes</th><th data-i18n="case.jy.th.inv">Inversión Google Ads</th><th data-i18n="case.jy.th.v">Ventas netas</th><th data-i18n="case.jy.th.ret">Retorno real</th></tr></thead>
             <tbody data-i18n-html="case.jy.itbody">
-              <tr><td>Agosto 2026</td><td>$840.408</td><td>$3.234.020</td><td>3,85×</td></tr>
-              <tr><td>Septiembre 2026</td><td>$712.083</td><td>$5.170.725</td><td>7,26×</td></tr>
-              <tr><td>Octubre 2026</td><td>$692.510</td><td>$11.208.820</td><td>16,19×</td></tr>
-              <tr><td>Noviembre 2026</td><td>$864.684</td><td>$6.799.010</td><td>7,86×</td></tr>
-              <tr><td>Diciembre 2026 (al 15)</td><td>$593.615</td><td>$9.370.645</td><td>15,79×</td></tr>
-              <tr class="tot"><td>Total</td><td>$3.703.301</td><td>$35.783.020</td><td>9,66×</td></tr>
+              <tr><td>Agosto 2026</td><td>$840.408 · ~US$880</td><td>$3.234.020 · ~US$3.400</td><td>3,85×</td></tr>
+              <tr><td>Septiembre 2026</td><td>$712.083 · ~US$750</td><td>$5.170.725 · ~US$5.400</td><td>7,26×</td></tr>
+              <tr><td>Octubre 2026</td><td>$692.510 · ~US$730</td><td>$11.208.820 · ~US$11.700</td><td>16,19×</td></tr>
+              <tr><td>Noviembre 2026</td><td>$864.684 · ~US$910</td><td>$6.799.010 · ~US$7.100</td><td>7,86×</td></tr>
+              <tr><td>Diciembre 2026 (al 15)</td><td>$593.615 · ~US$620</td><td>$9.370.645 · ~US$9.800</td><td>15,79×</td></tr>
+              <tr class="tot"><td>Total</td><td>$3.703.301 · ~US$3.900</td><td>$35.783.020 · ~US$37.500</td><td>9,66×</td></tr>
             </tbody>
           </table>
         </div>
@@ -705,44 +734,45 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     </article>
     <div class="copywrap" data-r="7">
       <h3 data-i18n="case.jy.copyk">Ejemplos de textos de las campañas PMax</h3>
+      <p class="fine" data-i18n="case.jy.copyn">Textos originales de las campañas, publicados en español.</p>
       <div class="copygrid">
         <article class="copycard">
           <span class="kind" data-i18n="case.jy.g1">Joyas de oro · búsqueda e intereses</span>
           <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
-          <div class="pills"><span>Joyas de Oro Exclusivas</span><span>Cadenas De Oro 18k</span><span>El Regalo de Oro Perfecto</span><span>Argollas en Oro Amarillo</span></div>
+          <div class="pills"><span data-i18n="case.jy.c1h1">Joyas de Oro Exclusivas</span><span data-i18n="case.jy.c1h2">Cadenas De Oro 18k</span><span data-i18n="case.jy.c1h3">El Regalo de Oro Perfecto</span><span data-i18n="case.jy.c1h4">Argollas en Oro Amarillo</span></div>
           <span class="fieldlab" data-i18n="case.jy.lh">Título largo</span>
-          <p class="longline">Joyas De Oro Exclusivas Para Momentos Inolvidables: Elige Tu Pieza Favorita</p>
+          <p class="longline" data-i18n="case.jy.c1l">Joyas De Oro Exclusivas Para Momentos Inolvidables: Elige Tu Pieza Favorita</p>
           <span class="fieldlab" data-i18n="case.jy.ds">Descripciones</span>
-          <p class="copyd">Argollas de oro matrimoniales y de compromiso. Diseños eternos para tu gran día.</p>
-          <p class="copyd">Relojes de oro de alta gama para caballero y dama. Compra con garantía y envío seguro.</p>
+          <p class="copyd" data-i18n="case.jy.c1d1">Argollas de oro matrimoniales y de compromiso. Diseños eternos para tu gran día.</p>
+          <p class="copyd" data-i18n="case.jy.c1d2">Relojes de oro de alta gama para caballero y dama. Compra con garantía y envío seguro.</p>
         </article>
         <article class="copycard">
           <span class="kind" data-i18n="case.jy.g2">Aros de oro 18k · búsqueda</span>
           <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
-          <div class="pills"><span>Más de 200 aros de oro 18k</span><span>Aros italianos oro 18k</span><span>Modelos con caja y garantía</span><span>Pago seguro Transbank</span></div>
+          <div class="pills"><span data-i18n="case.jy.c2h1">Más de 200 aros de oro 18k</span><span data-i18n="case.jy.c2h2">Aros italianos oro 18k</span><span data-i18n="case.jy.c2h3">Modelos con caja y garantía</span><span data-i18n="case.jy.c2h4">Pago seguro Transbank</span></div>
           <span class="fieldlab" data-i18n="case.jy.lh">Título largo</span>
-          <p class="longline">Compra aros de oro 18k online o visítanos en Mall Arauco, Estación Central</p>
+          <p class="longline" data-i18n="case.jy.c2l">Compra aros de oro 18k online o visítanos en Mall Arauco, Estación Central</p>
           <span class="fieldlab" data-i18n="case.jy.d">Descripción</span>
-          <p class="copyd">Aros con circones, perlas cultivadas, diseños italianos y para bebé o niña.</p>
+          <p class="copyd" data-i18n="case.jy.c2d">Aros con circones, perlas cultivadas, diseños italianos y para bebé o niña.</p>
         </article>
         <article class="copycard">
           <span class="kind" data-i18n="case.jy.g3">Remarketing</span>
           <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
-          <div class="pills"><span>Vuelve por tus aros de oro 18k</span><span>Retoma tu compra de aros</span><span>Completa tu set de oro 18k</span></div>
+          <div class="pills"><span data-i18n="case.jy.c3h1">Vuelve por tus aros de oro 18k</span><span data-i18n="case.jy.c3h2">Retoma tu compra de aros</span><span data-i18n="case.jy.c3h3">Completa tu set de oro 18k</span></div>
           <span class="fieldlab" data-i18n="case.jy.lh">Título largo</span>
-          <p class="longline">Vuelve a mirar los aros de oro 18k de Joyas Patricio Lillo</p>
+          <p class="longline" data-i18n="case.jy.c3l">Vuelve a mirar los aros de oro 18k de Joyas Patricio Lillo</p>
           <span class="fieldlab" data-i18n="case.jy.d">Descripción</span>
-          <p class="copyd">Retoma tu elección: más de 200 modelos de aros de oro 18k.</p>
+          <p class="copyd" data-i18n="case.jy.c3d">Retoma tu elección: más de 200 modelos de aros de oro 18k.</p>
         </article>
         <article class="copycard">
           <span class="kind" data-i18n="case.jy.g4">Navidad</span>
           <span class="fieldlab" data-i18n="case.jy.hl">Titulares</span>
-          <div class="pills"><span>Regala oro esta Navidad</span><span>Tu regalo te espera</span><span>Argollas con grabado</span><span>Caja y garantía incluida</span></div>
+          <div class="pills"><span data-i18n="case.jy.c4h1">Regala oro esta Navidad</span><span data-i18n="case.jy.c4h2">Tu regalo te espera</span><span data-i18n="case.jy.c4h3">Argollas con grabado</span><span data-i18n="case.jy.c4h4">Caja y garantía incluida</span></div>
           <span class="fieldlab" data-i18n="case.jy.lhs">Títulos largos</span>
-          <p class="longline">Regala oro esta Navidad: argollas, aros, cadenas y pulseras de oro 18k</p>
-          <p class="longline">Gracias por confiar en nosotros: regala otra joya de oro 18k esta Navidad</p>
+          <p class="longline" data-i18n="case.jy.c4l1">Regala oro esta Navidad: argollas, aros, cadenas y pulseras de oro 18k</p>
+          <p class="longline" data-i18n="case.jy.c4l2">Gracias por confiar en nosotros: regala otra joya de oro 18k esta Navidad</p>
           <span class="fieldlab" data-i18n="case.jy.d">Descripción</span>
-          <p class="copyd">Muchos modelos con cajita de regalo y garantía incluida. Pago seguro con Transbank.</p>
+          <p class="copyd" data-i18n="case.jy.c4d">Muchos modelos con cajita de regalo y garantía incluida. Pago seguro con Transbank.</p>
         </article>
       </div>
     </div>
@@ -753,10 +783,10 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <span class="kicker" data-r="1" data-i18n="svc.k">Lo que hago</span>
     <h2 data-r="2" data-i18n="svc.h">Servicios.</h2>
     <div class="cards">
-      <div class="card" data-r="3"><div class="num">01</div><h3>Paid Media &amp; SEM</h3><div class="sub">Google · Meta · LinkedIn · TikTok</div><p data-i18n="svc.p1">Estrategia cross-channel y ejecución de campañas de alto presupuesto: Search, Performance Max, Shopping, Display, Video, Discovery y Remarketing hacia tu CPA/ROAS objetivo.</p></div>
-      <div class="card" data-r="4"><div class="num">02</div><h3>Tracking &amp; Data</h3><div class="sub">GTM · Server-Side · Conversion API</div><p data-i18n="svc.p2">Medición precisa y a prueba de cookies. Data Layer, tracking server-side y CAPI para que cada peso invertido sea atribuible al resultado de negocio.</p></div>
-      <div class="card" data-r="5"><div class="num">03</div><h3 data-i18n="svc.t3">Analítica &amp; Reportería</h3><div class="sub">GA4 · Looker Studio · Zapier · Make</div><p data-i18n="svc.p3">Dashboards en Looker Studio y flujos con Zapier y Make para marketing: captura de leads hacia el CRM, alertas y reportería automática. Menos horas armando reportes, más tiempo optimizando.</p></div>
-      <div class="card" data-r="6"><div class="num">04</div><h3>SEO &amp; CRO</h3><div class="sub" data-i18n="svc.s4">Orgánico · Técnico · Conversión</div><p data-i18n="svc.p4">Gestión de SEO técnico y orgánico —Search Console, arquitectura, contenido y velocidad— junto a optimización de conversión y auditorías para exprimir cada punto de rendimiento antes de escalar la inversión.</p></div>
+      <div class="card" data-r="3"><div class="num">01</div><h3 data-i18n="svc.t1">Paid Media &amp; SEM</h3><div class="sub" data-i18n="svc.s1">Google Ads · Meta · LinkedIn · TikTok</div><p data-i18n="svc.p1">Estrategia y ejecución de campañas de alto presupuesto: Google Ads (Search, Performance Max, Shopping y Display), Meta Ads, LinkedIn Ads y TikTok Ads, hacia el CPA o el retorno objetivo.</p></div>
+      <div class="card" data-r="4"><div class="num">02</div><h3 data-i18n="svc.t2">Medición y analítica</h3><div class="sub">GA4 · GTM · Search Console</div><p data-i18n="svc.p2">GA4, Google Tag Manager (GTM y data layer) y Search Console, con atribución contrastada contra ventas reales en WooCommerce para que la inversión se lea contra el resultado de negocio.</p></div>
+      <div class="card" data-r="5"><div class="num">03</div><h3 data-i18n="svc.t3">CRM y email marketing</h3><div class="sub">HubSpot · Mailjet · Mailchimp · Hapee</div><p data-i18n="svc.p3">HubSpot, incluida la configuración práctica de conversiones para cliente; plantillas HTML en Mailjet; envíos de mailing en Mailchimp; y gestión de mailing en Hapee, plataforma relacionada con GoHighLevel.</p></div>
+      <div class="card" data-r="6"><div class="num">04</div><h3 data-i18n="svc.t4">Automatizaciones y código</h3><div class="sub" data-i18n="svc.s4">Zapier · Make · JS · Python</div><p data-i18n="svc.p4">Flujos con Zapier, Make y Google Sheets, más conocimiento y uso práctico de JavaScript y Python en front-end, scripts, etiquetado GTM/data layer y automatizaciones de marketing. También HTML5, CSS, WordPress, Elementor y WooCommerce.</p></div>
     </div>
   </section>
 
@@ -778,8 +808,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <h2 data-r="2" data-i18n-html="ind.h">Industrias con lógicas de<br>conversión <span class="grad">muy distintas.</span></h2>
     <div class="inds">
       <div class="ind" data-r="3"><p data-i18n="ind.p1">Maquinaria industrial y B2B de ticket alto: ciclos de venta largos, lead gen calificado y medición hasta el cierre.</p><div class="tag"><b>Industrial · B2B</b><span>Search · LinkedIn · HubSpot</span></div></div>
-      <div class="ind" data-r="4"><p data-i18n="ind.p2">Salud y estética: adquisición sensible a políticas, tracking server-side y foco en costo por lead real.</p><div class="tag"><b data-i18n="ind.b2">Salud &amp; Estética</b><span>Meta CAPI · GA4 · CRO</span></div></div>
-      <div class="ind" data-r="5"><p data-i18n="ind.p3">Ecommerce y retail: feed optimizado, Shopping + Performance Max y ROAS como métrica rectora.</p><div class="tag"><b>Ecommerce &amp; Retail</b><span>Merchant Center · PMax</span></div></div>
+      <div class="ind" data-r="4"><p data-i18n="ind.p2">Salud y estética: adquisición sensible a políticas publicitarias y foco en costo por lead real, con medición en GA4 y GTM.</p><div class="tag"><b data-i18n="ind.b2">Salud &amp; Estética</b><span>Google Ads · Meta Ads · GA4</span></div></div>
+      <div class="ind" data-r="5"><p data-i18n="ind.p3">Ecommerce y retail: feed optimizado, Shopping + Performance Max y retorno leído contra ventas reales de la tienda.</p><div class="tag"><b>Ecommerce &amp; Retail</b><span>Merchant Center · PMax · WooCommerce</span></div></div>
     </div>
   </section>
 
@@ -787,7 +817,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   <section class="slide">
     <span class="kicker" data-r="1" data-i18n="web.k">Desarrollo de landings &amp; sitios</span>
     <h2 data-r="2" data-i18n-html="web.h">Proyectos web que<br><span class="grad">convierten.</span></h2>
-    <p class="body" data-r="3" style="margin-bottom:1.4rem" data-i18n="web.intro">No solo gestiono medios: desarrollo las landings y sitios donde ocurre la conversión — con tracking y CRO integrados desde el día uno.</p>
+    <p class="body" data-r="3" style="margin-bottom:1.4rem" data-i18n="web.intro">No solo gestiono medios: desarrollo las landings y sitios donde ocurre la conversión, con medición en GTM y GA4 integrada desde el día uno.</p>
     <div class="projects" data-r="4">
       <a class="proj" href="https://develon-ce.cl" target="_blank" rel="noopener">
         <span class="box"><img src="https://www.google.com/s2/favicons?sz=128&domain=develon-ce.cl" alt="Develon" onerror="this.style.display='none'"></span>
@@ -816,7 +846,6 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
         <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=wordpress.org" alt="" onerror="this.style.display='none'"><span>WordPress</span></div>
         <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=elementor.com" alt="" onerror="this.style.display='none'"><span>Elementor</span></div>
         <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=woocommerce.com" alt="" onerror="this.style.display='none'"><span>WooCommerce</span></div>
-        <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=figma.com" alt="" onerror="this.style.display='none'"><span>Figma</span></div>
         <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=tagmanager.google.com" alt="" onerror="this.style.display='none'"><span>GTM</span></div>
         <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=analytics.google.com" alt="" onerror="this.style.display='none'"><span>GA4</span></div>
         <div class="logo-tile" style="justify-content:center"><span style="color:var(--muted);font-size:.82rem;letter-spacing:.02em">+ HTML · CSS · JS</span></div>
@@ -836,8 +865,10 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=analytics.google.com" alt="" onerror="this.style.display='none'"><span>GA4</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=tagmanager.google.com" alt="" onerror="this.style.display='none'"><span>Tag Manager</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=search.google.com" alt="" onerror="this.style.display='none'"><span>Search Console</span></div>
-      <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=lookerstudio.google.com" alt="" onerror="this.style.display='none'"><span>Looker Studio</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=hubspot.com" alt="" onerror="this.style.display='none'"><span>HubSpot</span></div>
+      <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=mailjet.com" alt="" onerror="this.style.display='none'"><span>Mailjet</span></div>
+      <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=mailchimp.com" alt="" onerror="this.style.display='none'"><span>Mailchimp</span></div>
+      <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=hapee.ai" alt="" onerror="this.style.display='none'"><span>Hapee</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=wordpress.org" alt="" onerror="this.style.display='none'"><span>WordPress</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=elementor.com" alt="" onerror="this.style.display='none'"><span>Elementor</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=woocommerce.com" alt="" onerror="this.style.display='none'"><span>WooCommerce</span></div>
@@ -848,12 +879,11 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=asana.com" alt="" onerror="this.style.display='none'"><span>Asana</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=trello.com" alt="" onerror="this.style.display='none'"><span>Trello</span></div>
       <div class="logo-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#00C4CC"/><path d="M15.8 8.9a4.7 4.7 0 100 6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg><span>Canva</span></div>
-      <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=figma.com" alt="" onerror="this.style.display='none'"><span>Figma</span></div>
     </div>
     <div class="tool-extra" data-r="4">
-      <span class="te-label" data-i18n="tools.lang.k">Lenguajes</span><span class="lang-name">JavaScript</span><span class="lang-name">Python</span><span class="lang-note" data-i18n="tools.lang">Conocimiento y uso práctico en front-end, scripts, medición y etiquetado (GTM, data layer) y automatizaciones.</span>
+      <span class="te-label" data-i18n="tools.lang.k">Lenguajes</span><span class="lang-name">JavaScript</span><span class="lang-name">Python</span><span class="lang-note" data-i18n="tools.lang">Conocimiento y uso práctico en front-end, scripts, etiquetado GTM/data layer y automatizaciones de marketing.</span>
       <span class="te-break" aria-hidden="true"></span>
-      <span class="te-label" data-i18n="tools.also">También</span><span>HTML5</span><span>CSS</span><span>Performance Max</span><span>Merchant Center</span><span>Conversion API</span><span>Server-Side Tracking</span><span>Data Layer</span><span data-i18n="tools.seo">SEO técnico</span><span>CRO</span>
+      <span class="te-label" data-i18n="tools.also">También</span><span>HTML5</span><span>CSS</span><span>Search</span><span>Performance Max</span><span>Shopping</span><span>Display</span><span>Merchant Center</span><span>Data Layer</span>
     </div>
   </section>
 
@@ -862,18 +892,45 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     <span class="kicker" data-r="1" data-i18n="diff.k">Mi diferencial</span>
     <div class="diff-cols">
       <div>
-        <p class="big-quote" data-r="2" data-i18n-html="diff.q">No solo lanzo campañas: construyo la <span class="grad">infraestructura de medición</span> que permite escalar.</p>
+        <p class="big-quote" data-r="2" data-i18n-html="diff.q">No solo lanzo campañas: mido el resultado contra <span class="grad">ventas y leads reales.</span></p>
       </div>
       <div class="diff-list">
-        <div class="diff-item" data-r="3"><div class="ic">◆</div><div><b>Tracking server-side + CAPI</b><span data-i18n="diff.d1">Recupero conversiones perdidas post-cookies — impacto directo en el margen del cliente.</span></div></div>
-        <div class="diff-item" data-r="4"><div class="ic">◆</div><div><b data-i18n="diff.t2">Dashboards y flujos</b><span data-i18n="diff.d2">Looker Studio para la lectura ejecutiva; Zapier y Make para marketing, captura de leads y reportería.</span></div></div>
+        <div class="diff-item" data-r="3"><div class="ic">◆</div><div><b data-i18n="diff.t1">GA4, GTM y WooCommerce</b><span data-i18n="diff.d1">Configuro la medición con GTM y data layer, y contrasto la atribución con las ventas reales de la tienda.</span></div></div>
+        <div class="diff-item" data-r="4"><div class="ic">◆</div><div><b data-i18n="diff.t2">CRM, mailing y flujos</b><span data-i18n="diff.d2">HubSpot, Mailjet, Mailchimp y Hapee para el ciclo comercial; Zapier y Make para captura de leads y reportería.</span></div></div>
         <div class="diff-item" data-r="5"><div class="ic">◆</div><div><b data-i18n="diff.t3">Liderazgo multi-cuenta</b><span data-i18n="diff.d3">Coordino equipos y decenas de cuentas activas sin perder el detalle ni la calidad.</span></div></div>
         <div class="diff-item" data-r="6"><div class="ic">◆</div><div><b data-i18n="diff.t4">Decisiones con datos</b><span data-i18n="diff.d4">Cada movimiento de presupuesto se justifica con KPIs, no con corazonadas.</span></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 13 · CONTACTO -->
+  <!-- 13 · CERTIFICACIONES -->
+  <section class="slide">
+    <span class="kicker" data-r="1" data-i18n="cert.k">Credenciales</span>
+    <h2 data-r="2" data-i18n-html="cert.h">Certificaciones<br><span class="grad">vigentes.</span></h2>
+    <p class="body" data-r="3" style="margin-bottom:1.3rem" data-i18n="cert.intro">Tres certificaciones de Google vigentes hasta noviembre de 2027.</p>
+    <div class="certs">
+      <article class="cert" data-r="4">
+        <span class="mark" aria-hidden="true">✓</span>
+        <h3>Google Ads Search</h3>
+        <p data-i18n="cert.p1">Certificación de Google Ads en campañas de búsqueda.</p>
+        <span class="until" data-i18n="cert.until">Válida hasta noviembre 2027</span>
+      </article>
+      <article class="cert" data-r="5">
+        <span class="mark" aria-hidden="true">✓</span>
+        <h3>Google Ads Measurement</h3>
+        <p data-i18n="cert.p2">Certificación de Google Ads en medición de conversiones.</p>
+        <span class="until" data-i18n="cert.until">Válida hasta noviembre 2027</span>
+      </article>
+      <article class="cert" data-r="6">
+        <span class="mark" aria-hidden="true">✓</span>
+        <h3 data-i18n="cert.t3">Google Analytics (GA4)</h3>
+        <p data-i18n="cert.p3">Certificación de Google Analytics 4.</p>
+        <span class="until" data-i18n="cert.until">Válida hasta noviembre 2027</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 14 · CONTACTO -->
   <section class="slide contact">
     <span class="kicker" data-r="1" data-i18n="cta.k">Hablemos</span>
     <h1 data-r="2" data-i18n-html="cta.h">Construyamos<br><span class="grad">crecimiento.</span></h1>
@@ -894,7 +951,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 <div class="hint" data-i18n-html="hint">Usa <kbd>←</kbd> <kbd>→</kbd> o <kbd>espacio</kbd> · <kbd>F</kbd> pantalla completa</div>
 <div class="hud">
   <button class="btn" id="prev" data-i18n-aria="aria.prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-  <span class="counter"><b id="cur">1</b> / <span id="tot">14</span></span>
+  <span class="counter"><b id="cur">1</b> / <span id="tot">15</span></span>
   <button class="btn" id="next" data-i18n-aria="aria.next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="btn" id="fs" data-i18n-aria="aria.fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
 </div>
@@ -921,13 +978,14 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "cover.tag":"Team leadership",
     "cover.f1":"accounts managed",
     "cover.f2":"industries",
-    "cover.f3":"/ year under management",
+    "cover.n3":"+US$540K",
+    "cover.f3":"/ year · +$515M CLP",
     "cover.f4":"CPL in the best case",
     "about.k":"Who I am",
     "about.h":"Strategy, data and<br>execution in <span class=\"grad\">one profile.</span>",
-    "about.p1":"I am a Senior Paid Media / SEM Manager specialized in high-budget campaigns for B2B and B2C companies. I combine a growth lead's strategic view with the technical execution of a tracking and analytics specialist.",
+    "about.p1":"I am a Senior Paid Media / SEM Manager specialized in high-budget campaigns for B2B and B2C companies. I combine a growth lead's strategic view with hands-on measurement and analytics.",
     "about.p2":"I have managed dozens of accounts in parallel across very different industries — from industrial machinery to ecommerce — always prioritizing the actions with the greatest impact for the time invested.",
-    "about.p3":"<b>My edge:</b> I close the full loop, from media strategy to the measurement infrastructure that makes it possible to scale with confidence.",
+    "about.p3":"<b>My edge:</b> I close the full loop, from media strategy to measurement against real sales and leads.",
     "lead.k":"Leadership & problem solving",
     "lead.h":"I lead teams and<br><span class=\"grad\">unblock problems.</span>",
     "lead.t1":"Team management",
@@ -937,49 +995,62 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "lead.l4":"Direct client counterpart: I align expectations and present results at the executive level.",
     "lead.t2":"Problem solving",
     "lead.l5":"I diagnose conversion drops and out-of-range costs, and I execute the recovery plan.",
-    "lead.l6":"I fix tracking breakdowns: unrecorded conversions, pixels and CAPI, broken attribution.",
+    "lead.l6":"I fix measurement gaps: conversions missing in GA4 or GTM, an incomplete data layer, and attribution that does not match real sales.",
     "lead.l7":"I unblock accounts: payment methods, advertiser verification, policies and disapprovals.",
     "lead.l8":"I decide under pressure with data: what to pause, what to scale and where to reallocate budget.",
     "scale.k":"The scale I manage",
     "scale.h":"Numbers that back<br>the <span class=\"grad\">judgment.</span>",
     "scale.s1":"Ad accounts managed on Meta & Google",
-    "scale.s2":"CLP in annual spend managed (~US$540K)",
+    "scale.n2":"+US$540K",
+    "scale.s2":"annual ad spend managed (+$515M CLP)",
     "scale.s3":"Industries: health, retail, ecommerce, industrial, B2B",
-    "scale.note":"Ad budget under management · estimated from internal planning.",
+    "scale.note":"Ad budget under management · estimated from internal planning. USD equivalents at ~CLP 954 per US$1.",
     "plat.k":"Monthly spend under management",
     "plat.h":"Multi-platform,<br>at <span class=\"grad\">scale.</span>",
-    "plat.ga":"~$24.8M",
+    "plat.ga":"~US$26K",
+    "plat.gau":"~$24.8M CLP",
     "plat.gm":"36 accounts · Search · PMax · Shopping",
-    "plat.ma":"~$16.9M",
+    "plat.ma":"~US$18K",
+    "plat.mau":"~$16.9M CLP",
     "plat.mm":"25 accounts · Advantage+ · Lead Gen",
-    "plat.ta":"~$2.0M",
+    "plat.ta":"~US$2.1K",
+    "plat.tau":"~$2.0M CLP",
     "plat.tm":"Awareness · Traffic · Conversion",
-    "plat.la":"~$1.2M",
+    "plat.la":"~US$1.3K",
+    "plat.lau":"~$1.2M CLP",
     "plat.lm":"High-value B2B lead gen",
-    "plat.total":"≈ <b>$43M CLP / month</b> in active management across 4 platforms · figures in CLP.",
+    "plat.total":"≈ <b>US$45K / month</b> (~$43M CLP) in active management across 4 platforms.",
+    "plat.fx":"Approximate USD equivalents at ~CLP 954 per US$1.",
     "lb.dialog":"Enlarged image",
     "lb.close":"Close",
     "case.meta.k":"Success stories · Meta Ads",
     "case.meta.h":"Ads that<br><span class=\"grad\">move the business.</span>",
     "case.meta.note":"Creatives from the Meta Ad Library. Figures are from the ad account; the ads themselves don't show metrics.",
+    "case.ctx":"Context",
+    "case.app":"Approach",
+    "case.res":"Result",
     "case.dv.r":"Heavy machinery",
-    "case.dv.o":"Heavy-machinery ads in Chile: skid-steer stock, wheel loaders and a contest.",
-    "case.dv.f":"CLP managed · 67.8M impressions · 627K clicks",
+    "case.dv.c":"Heavy machinery in Chile: skid steers, wheel loaders and a purchase promotion.",
+    "case.dv.a":"Meta Ads on stock, immediate delivery, and a contest with a trip to Punta Cana.",
+    "case.dv.n":"US$63K",
+    "case.dv.f":"managed · $60M CLP · 67.8M impressions · 627K clicks",
     "case.dv.a1":"Grid of Develon Chile ads on Meta Ads",
     "case.dv.a2":"Develon Chile skid-steer ad",
     "case.dv.a3":"Develon Chile wheel-loader ad",
     "case.dv.a4":"Develon Chile contest ad",
     "case.ss.r":"Shade sails and terrace enclosures",
-    "case.ss.o":"Ads for shade sails and terrace enclosures, including an offer and creatives for schools.",
-    "case.ss.f":"CPL $3,167 → $1,616",
+    "case.ss.c":"Terrace enclosures, shade sails and a solar-energy product line.",
+    "case.ss.a":"Meta Ads with 20% off in Santiago, school creatives and a solar-energy video.",
+    "case.ss.f":"CPL ~US$3.3 → ~US$1.7 · CLP $3,167 → $1,616",
     "case.ss.a1":"Grid of SolarSol ads on Meta Ads",
     "case.ss.a2":"SolarSol terrace-enclosure offer ad",
     "case.ss.a3":"SolarSol shade-sail ad for schools",
     "case.ss.a4":"SolarSol solar-energy ad",
     "case.ip.r":"iPhone store",
-    "case.ip.o":"Video ads for an iPhone store, with offers and model availability.",
-    "case.ip.n":"14.2M",
-    "case.ip.f":"CLP in sales · 90 days",
+    "case.ip.c":"iPhone store with stock from the iPhone 11 through newer models.",
+    "case.ip.a":"Meta video ads: store return, pricing, trade-in and available models.",
+    "case.ip.n":"US$15K",
+    "case.ip.f":"in sales · 14.2M CLP · 90 days",
     "case.ip.a1":"Grid of iPhoneUp.cl ads on Meta Ads",
     "case.ip.a2":"iPhoneUp.cl video ad on Meta Ads",
     "case.ip.a3":"iPhoneUp.cl offer video on Meta Ads",
@@ -989,9 +1060,11 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.ai.r":"Education / Ad policy compliance",
     "case.ai.hi":"Campaigns back online",
     "case.ai.o":"Google Ads campaigns were being disapproved under the prescription drugs policy: the website used terms such as “Ozempic” and “Covid-19”, which can't be advertised in Latin America (only in certain European countries). We cleaned those terms from the website and the campaigns were able to run again.",
-    "case.jy.k1n":"CLP 35,783,020",
+    "case.jy.k1n":"US$37,500",
+    "case.jy.k1u":"CLP 35,783,020",
     "case.jy.k1":"WooCommerce net sales · Aug 1–Dec 15, 2026",
-    "case.jy.k2n":"CLP 36,663,051",
+    "case.jy.k2n":"US$38,400",
+    "case.jy.k2u":"CLP 36,663,051",
     "case.jy.k2":"gross sales · 216 orders · 262 items",
     "case.jy.k3n":"59.5%",
     "case.jy.k3":"Google (ads + organic + app) of online sales",
@@ -1000,13 +1073,13 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.n":"9.66×",
     "case.jy.f":"real return · store sales per $1 in Google Ads · Aug 1–Dec 15, 2026",
     "case.jy.ih":"Investment and real return",
-    "case.jy.is":"Google Ads · Aug 1 – Dec 15, 2026 · bar height is that month’s spend",
+    "case.jy.is":"Google Ads · Aug 1 – Dec 15, 2026 · bar height is that month’s spend · USD shown, CLP in the table",
     "case.jy.iaria":"Google Ads spend and real return by month",
-    "case.jy.i.ago":"CLP 840,408",
-    "case.jy.i.sep":"CLP 712,083",
-    "case.jy.i.oct":"CLP 692,510",
-    "case.jy.i.nov":"CLP 864,684",
-    "case.jy.i.dec":"CLP 593,615",
+    "case.jy.i.ago":"~US$880",
+    "case.jy.i.sep":"~US$750",
+    "case.jy.i.oct":"~US$730",
+    "case.jy.i.nov":"~US$910",
+    "case.jy.i.dec":"~US$620",
     "case.jy.rx.ago":"3.85×",
     "case.jy.rx.sep":"7.26×",
     "case.jy.rx.oct":"16.19×",
@@ -1018,7 +1091,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.iopen":"View investment and return table",
     "case.jy.th.inv":"Google Ads spend",
     "case.jy.th.ret":"Real return",
-    "case.jy.itbody":"<tr><td>August 2026</td><td>CLP 840,408</td><td>CLP 3,234,020</td><td>3.85×</td></tr><tr><td>September 2026</td><td>CLP 712,083</td><td>CLP 5,170,725</td><td>7.26×</td></tr><tr><td>October 2026</td><td>CLP 692,510</td><td>CLP 11,208,820</td><td>16.19×</td></tr><tr><td>November 2026</td><td>CLP 864,684</td><td>CLP 6,799,010</td><td>7.86×</td></tr><tr><td>December 2026 (through the 15th)</td><td>CLP 593,615</td><td>CLP 9,370,645</td><td>15.79×</td></tr><tr class=\"tot\"><td>Total</td><td>CLP 3,703,301</td><td>CLP 35,783,020</td><td>9.66×</td></tr>",
+    "case.jy.itbody":"<tr><td>August 2026</td><td>~US$880 · CLP 840,408</td><td>~US$3,400 · CLP 3,234,020</td><td>3.85×</td></tr><tr><td>September 2026</td><td>~US$750 · CLP 712,083</td><td>~US$5,400 · CLP 5,170,725</td><td>7.26×</td></tr><tr><td>October 2026</td><td>~US$730 · CLP 692,510</td><td>~US$11,700 · CLP 11,208,820</td><td>16.19×</td></tr><tr><td>November 2026</td><td>~US$910 · CLP 864,684</td><td>~US$7,100 · CLP 6,799,010</td><td>7.86×</td></tr><tr><td>December 2026 (through the 15th)</td><td>~US$620 · CLP 593,615</td><td>~US$9,800 · CLP 9,370,645</td><td>15.79×</td></tr><tr class=\"tot\"><td>Total</td><td>~US$3,900 · CLP 3,703,301</td><td>~US$37,500 · CLP 35,783,020</td><td>9.66×</td></tr>",
     "case.jy.a1":"Performance Max campaigns for Joyas Patricio Lillo",
     "case.jy.a2":"Google Ads overview for Joyas Patricio Lillo",
     "case.jy.a3":"Performance Max campaign summary for Joyas Patricio Lillo",
@@ -1026,13 +1099,13 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.a5":"Performance Max ad text for Joyas Patricio Lillo",
     "case.jy.a6":"WooCommerce sales for Joyas Patricio Lillo, August to December 2026",
     "case.jy.mh":"Net sales by month",
-    "case.jy.ms":"Aug 1 – Dec 15, 2026 · October was 3.5× August",
+    "case.jy.ms":"Aug 1 – Dec 15, 2026 · October was 3.5× August · USD shown, CLP in the table",
     "case.jy.chart.aria":"Monthly net sales from August to December 2026",
-    "case.jy.b.ago":"CLP 3,234,020",
-    "case.jy.b.sep":"CLP 5,170,725",
-    "case.jy.b.oct":"CLP 11,208,820",
-    "case.jy.b.nov":"CLP 6,799,010",
-    "case.jy.b.dec":"CLP 9,370,645",
+    "case.jy.b.ago":"~US$3,400",
+    "case.jy.b.sep":"~US$5,400",
+    "case.jy.b.oct":"~US$11,700",
+    "case.jy.b.nov":"~US$7,100",
+    "case.jy.b.dec":"~US$9,800",
     "case.jy.mo.ago":"Aug",
     "case.jy.mo.sep":"Sep",
     "case.jy.mo.oct":"Oct",
@@ -1051,14 +1124,14 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.th.a":"Items",
     "case.jy.th.c":"Channel",
     "case.jy.th.s":"% of sales",
-    "case.jy.mtbody":"<tr><td>August 2026</td><td>CLP 3,234,020</td><td>29</td><td>33</td></tr><tr><td>September 2026</td><td>CLP 5,170,725</td><td>31</td><td>37</td></tr><tr><td>October 2026</td><td>CLP 11,208,820</td><td>54</td><td>75</td></tr><tr><td>November 2026</td><td>CLP 6,799,010</td><td>45</td><td>52</td></tr><tr><td>December 2026 (through the 15th)</td><td>CLP 9,370,645</td><td>57</td><td>65</td></tr>",
+    "case.jy.mtbody":"<tr><td>August 2026</td><td>~US$3,400 · CLP 3,234,020</td><td>29</td><td>33</td></tr><tr><td>September 2026</td><td>~US$5,400 · CLP 5,170,725</td><td>31</td><td>37</td></tr><tr><td>October 2026</td><td>~US$11,700 · CLP 11,208,820</td><td>54</td><td>75</td></tr><tr><td>November 2026</td><td>~US$7,100 · CLP 6,799,010</td><td>45</td><td>52</td></tr><tr><td>December 2026 (through the 15th)</td><td>~US$9,800 · CLP 9,370,645</td><td>57</td><td>65</td></tr>",
     "case.jy.ch":"Channel share",
-    "case.jy.cs":"Nov 25–28 and Dec 1–11, 2026 · CLP 10,026,431 · 57 orders",
+    "case.jy.cs":"Nov 25–28 and Dec 1–11, 2026 · ~US$10,500 · CLP 10,026,431 · 57 orders",
     "case.jy.share.aria":"Google drove 59.5 percent of online sales",
     "case.jy.sh.g":"59.5% Google",
     "case.jy.sh.r":"40.5%",
     "case.jy.gcap":"Google · ads + organic + app",
-    "case.jy.gtot":"CLP 5,970,402 · 59.5%",
+    "case.jy.gtot":"~US$6,300 · CLP 5,970,402 · 59.5%",
     "case.jy.c.ads":"Google Ads",
     "case.jy.c.adsv":"48.4%",
     "case.jy.c.org":"Google organic",
@@ -1076,13 +1149,14 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.gnote":"Google Ads alone was the #1 channel: 48.4% of sales and 54% of orders (31 of 57), more than double any other channel.",
     "case.jy.k3s":"Measured by order source: Nov 25–28 and Dec 1–11, 2026.",
     "case.jy.copen":"View channel tables",
-    "case.jy.cap.c":"Combined · CLP 10,026,431 · 57 orders",
-    "case.jy.cap.n":"Nov 25–28, 2026 · CLP 2,627,743 · 18 orders",
-    "case.jy.cap.d":"Dec 1–11, 2026 · CLP 7,398,688 · 39 orders",
-    "case.jy.ctbody":"<tr><td>Google Ads</td><td>CLP 4,857,734</td><td>31</td><td>48.4%</td></tr><tr><td>Direct</td><td>CLP 3,447,741</td><td>17</td><td>34.4%</td></tr><tr><td>Google organic</td><td>CLP 738,905</td><td>3</td><td>7.4%</td></tr><tr><td>Facebook</td><td>CLP 454,588</td><td>2</td><td>4.5%</td></tr><tr><td>Google app referral</td><td>CLP 373,763</td><td>2</td><td>3.7%</td></tr><tr><td>Instagram</td><td>CLP 113,900</td><td>1</td><td>1.1%</td></tr><tr><td>Bing referral</td><td>CLP 39,800</td><td>1</td><td>0.4%</td></tr><tr class=\"tot\"><td>All Google</td><td>CLP 5,970,402</td><td></td><td>59.5%</td></tr>",
-    "case.jy.ntbody":"<tr><td>Google Ads (Google source)</td><td>CLP 1,447,923</td><td>10</td><td>55.1%</td></tr><tr><td>Direct</td><td>CLP 574,442</td><td>5</td><td>21.9%</td></tr><tr><td>Google organic</td><td>CLP 320,690</td><td>2</td><td>12.2%</td></tr><tr><td>Facebook referral</td><td>CLP 284,688</td><td>1</td><td>10.8%</td></tr>",
-    "case.jy.dtbody":"<tr><td>Google Ads</td><td>CLP 3,409,811</td><td>21</td><td>46.1%</td></tr><tr><td>Direct</td><td>CLP 2,873,299</td><td>12</td><td>38.8%</td></tr><tr><td>Google organic</td><td>CLP 418,215</td><td>1</td><td>5.7%</td></tr><tr><td>Google app referral</td><td>CLP 373,763</td><td>2</td><td>5.1%</td></tr><tr><td>Facebook referral</td><td>CLP 169,900</td><td>1</td><td>2.3%</td></tr><tr><td>Instagram</td><td>CLP 113,900</td><td>1</td><td>1.5%</td></tr><tr><td>Bing referral</td><td>CLP 39,800</td><td>1</td><td>0.5%</td></tr>",
+    "case.jy.cap.c":"Combined · ~US$10,500 · CLP 10,026,431 · 57 orders",
+    "case.jy.cap.n":"Nov 25–28, 2026 · ~US$2,800 · CLP 2,627,743 · 18 orders",
+    "case.jy.cap.d":"Dec 1–11, 2026 · ~US$7,800 · CLP 7,398,688 · 39 orders",
+    "case.jy.ctbody":"<tr><td>Google Ads</td><td>~US$5,100 · CLP 4,857,734</td><td>31</td><td>48.4%</td></tr><tr><td>Direct</td><td>~US$3,600 · CLP 3,447,741</td><td>17</td><td>34.4%</td></tr><tr><td>Google organic</td><td>~US$775 · CLP 738,905</td><td>3</td><td>7.4%</td></tr><tr><td>Facebook</td><td>~US$480 · CLP 454,588</td><td>2</td><td>4.5%</td></tr><tr><td>Google app referral</td><td>~US$390 · CLP 373,763</td><td>2</td><td>3.7%</td></tr><tr><td>Instagram</td><td>~US$120 · CLP 113,900</td><td>1</td><td>1.1%</td></tr><tr><td>Bing referral</td><td>~US$42 · CLP 39,800</td><td>1</td><td>0.4%</td></tr><tr class=\"tot\"><td>All Google</td><td>~US$6,300 · CLP 5,970,402</td><td></td><td>59.5%</td></tr>",
+    "case.jy.ntbody":"<tr><td>Google Ads (Google source)</td><td>~US$1,500 · CLP 1,447,923</td><td>10</td><td>55.1%</td></tr><tr><td>Direct</td><td>~US$600 · CLP 574,442</td><td>5</td><td>21.9%</td></tr><tr><td>Google organic</td><td>~US$340 · CLP 320,690</td><td>2</td><td>12.2%</td></tr><tr><td>Facebook referral</td><td>~US$300 · CLP 284,688</td><td>1</td><td>10.8%</td></tr>",
+    "case.jy.dtbody":"<tr><td>Google Ads</td><td>~US$3,600 · CLP 3,409,811</td><td>21</td><td>46.1%</td></tr><tr><td>Direct</td><td>~US$3,000 · CLP 2,873,299</td><td>12</td><td>38.8%</td></tr><tr><td>Google organic</td><td>~US$440 · CLP 418,215</td><td>1</td><td>5.7%</td></tr><tr><td>Google app referral</td><td>~US$390 · CLP 373,763</td><td>2</td><td>5.1%</td></tr><tr><td>Facebook referral</td><td>~US$180 · CLP 169,900</td><td>1</td><td>2.3%</td></tr><tr><td>Instagram</td><td>~US$120 · CLP 113,900</td><td>1</td><td>1.5%</td></tr><tr><td>Bing referral</td><td>~US$42 · CLP 39,800</td><td>1</td><td>0.5%</td></tr>",
     "case.jy.copyk":"PMax ad copy examples",
+    "case.jy.copyn":"Original campaign copy ran in Spanish. English translations below.",
     "case.jy.g1":"Gold jewelry · search and interests",
     "case.jy.g2":"18k gold hoops · search",
     "case.jy.g3":"Remarketing",
@@ -1092,14 +1166,43 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.jy.lhs":"Long headlines",
     "case.jy.ds":"Descriptions",
     "case.jy.d":"Description",
+    "case.jy.c1h1":"Exclusive Gold Jewelry",
+    "case.jy.c1h2":"18k Gold Chains",
+    "case.jy.c1h3":"The Perfect Gold Gift",
+    "case.jy.c1h4":"Yellow Gold Wedding Bands",
+    "case.jy.c1l":"Exclusive Gold Jewelry For Unforgettable Moments: Choose Your Favorite Piece",
+    "case.jy.c1d1":"Gold wedding and engagement bands. Timeless designs for your big day.",
+    "case.jy.c1d2":"High-end gold watches for men and women. Shop with warranty and secure shipping.",
+    "case.jy.c2h1":"More than 200 18k gold hoops",
+    "case.jy.c2h2":"Italian 18k gold hoops",
+    "case.jy.c2h3":"Styles with box and warranty",
+    "case.jy.c2h4":"Secure Transbank checkout",
+    "case.jy.c2l":"Buy 18k gold hoops online or visit us at Mall Arauco, Estación Central",
+    "case.jy.c2d":"Hoops with zirconia, cultured pearls, Italian designs, and styles for babies or girls.",
+    "case.jy.c3h1":"Come back for your 18k gold hoops",
+    "case.jy.c3h2":"Pick up your hoop purchase",
+    "case.jy.c3h3":"Complete your 18k gold set",
+    "case.jy.c3l":"Take another look at the 18k gold hoops from Joyas Patricio Lillo",
+    "case.jy.c3d":"Return to your choice: more than 200 styles of 18k gold hoops.",
+    "case.jy.c4h1":"Give gold this Christmas",
+    "case.jy.c4h2":"Your gift is waiting",
+    "case.jy.c4h3":"Engraved wedding bands",
+    "case.jy.c4h4":"Box and warranty included",
+    "case.jy.c4l1":"Give gold this Christmas: 18k gold bands, hoops, chains and bracelets",
+    "case.jy.c4l2":"Thank you for trusting us: give another 18k gold jewel this Christmas",
+    "case.jy.c4d":"Many styles include a gift box and warranty. Secure checkout with Transbank.",
     "svc.k":"What I do",
     "svc.h":"Services.",
-    "svc.p1":"Cross-channel strategy and execution of high-budget campaigns: Search, Performance Max, Shopping, Display, Video, Discovery and Remarketing toward your target CPA/ROAS.",
-    "svc.t3":"Analytics & Reporting",
-    "svc.p2":"Accurate, cookie-resilient measurement. Data Layer, server-side tracking and CAPI so every peso invested can be attributed to a business result.",
-    "svc.p3":"Looker Studio dashboards and Zapier and Make flows for marketing: lead capture into the CRM, alerts and automated reporting. Fewer hours building reports, more time optimizing.",
-    "svc.s4":"Organic · Technical · Conversion",
-    "svc.p4":"Technical and organic SEO management — Search Console, architecture, content and speed — plus conversion rate optimization and audits to get more from every point of performance before scaling spend.",
+    "svc.t1":"Paid Media & SEM",
+    "svc.s1":"Google Ads · Meta · LinkedIn · TikTok",
+    "svc.p1":"Strategy and execution of high-budget campaigns: Google Ads (Search, Performance Max, Shopping and Display), Meta Ads, LinkedIn Ads and TikTok Ads, toward the target CPA or return.",
+    "svc.t2":"Measurement & analytics",
+    "svc.p2":"GA4, Google Tag Manager (GTM and data layer) and Search Console, with attribution checked against real WooCommerce sales so spend is read against the business result.",
+    "svc.t3":"CRM & email marketing",
+    "svc.p3":"HubSpot, including practical conversion setup for a client; HTML templates in Mailjet; mailing sends in Mailchimp; and mailing management in Hapee, a platform related to GoHighLevel.",
+    "svc.t4":"Automations & code",
+    "svc.s4":"Zapier · Make · JS · Python",
+    "svc.p4":"Flows with Zapier, Make and Google Sheets, plus practical knowledge and use of JavaScript and Python for front-end work, scripts, GTM/data layer tagging and marketing automations. Also HTML5, CSS, WordPress, Elementor and WooCommerce.",
     "method.k":"How I work",
     "method.h":"A process that reduces<br>risk and speeds up <span class=\"grad\">results.</span>",
     "method.t1":"Audit",
@@ -1113,12 +1216,12 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "ind.k":"Experience",
     "ind.h":"Industries with very<br>different <span class=\"grad\">conversion logic.</span>",
     "ind.p1":"High-ticket industrial machinery and B2B: long sales cycles, qualified lead gen and measurement through to close.",
-    "ind.p2":"Health and aesthetics: policy-sensitive acquisition, server-side tracking and a focus on true cost per lead.",
+    "ind.p2":"Health and aesthetics: policy-sensitive acquisition and a focus on true cost per lead, with measurement in GA4 and GTM.",
     "ind.b2":"Health & Aesthetics",
-    "ind.p3":"Ecommerce and retail: optimized feed, Shopping + Performance Max and ROAS as the governing metric.",
+    "ind.p3":"Ecommerce and retail: optimized feed, Shopping + Performance Max, and return read against real store sales.",
     "web.k":"Landing pages & websites",
     "web.h":"Web projects that<br><span class=\"grad\">convert.</span>",
-    "web.intro":"I don't only manage media: I build the landing pages and sites where conversion happens — with tracking and CRO built in from day one.",
+    "web.intro":"I don't only manage media: I build the landing pages and sites where conversion happens, with GTM and GA4 measurement in place from day one.",
     "web.d":"Heavy machinery · Landing page + campaigns",
     "web.a":"Mass consumer · Landing page",
     "web.m":"Industrial machinery · Landing page",
@@ -1129,18 +1232,26 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "tools.k":"Tools",
     "tools.h":"Technical stack.",
     "tools.lang.k":"Languages",
-    "tools.lang":"Practical knowledge and use in front-end, scripts, measurement and tagging (GTM, data layer) and automations.",
+    "tools.lang":"Practical knowledge and use in front-end work, scripts, GTM/data layer tagging and marketing automations.",
     "tools.also":"Also",
-    "tools.seo":"Technical SEO",
     "diff.k":"My differentiator",
-    "diff.q":"I don't only launch campaigns: I build the <span class=\"grad\">measurement infrastructure</span> that makes it possible to scale.",
-    "diff.d1":"I recover conversions lost after cookie restrictions — a direct impact on the client's margin.",
-    "diff.t2":"Dashboards and flows",
-    "diff.d2":"Looker Studio for the executive read; Zapier and Make for marketing, lead capture and reporting.",
+    "diff.q":"I don't only launch campaigns: I measure the result against <span class=\"grad\">real sales and leads.</span>",
+    "diff.t1":"GA4, GTM and WooCommerce",
+    "diff.d1":"I set up measurement with GTM and the data layer, and I check attribution against real store sales.",
+    "diff.t2":"CRM, mailing and flows",
+    "diff.d2":"HubSpot, Mailjet, Mailchimp and Hapee for the commercial cycle; Zapier and Make for lead capture and reporting.",
     "diff.t3":"Multi-account leadership",
     "diff.d3":"I coordinate teams and dozens of active accounts without losing detail or quality.",
     "diff.t4":"Data-backed decisions",
     "diff.d4":"Every budget move is justified by KPIs, not gut feel.",
+    "cert.k":"Credentials",
+    "cert.h":"Current<br><span class=\"grad\">certifications.</span>",
+    "cert.intro":"Three Google certifications valid through November 2027.",
+    "cert.p1":"Google Ads certification for Search campaigns.",
+    "cert.p2":"Google Ads certification for conversion measurement.",
+    "cert.t3":"Google Analytics (GA4)",
+    "cert.p3":"Google Analytics 4 certification.",
+    "cert.until":"Valid through November 2027",
     "cta.k":"Let's talk",
     "cta.h":"Let's build<br><span class=\"grad\">growth.</span>"
   };
@@ -1181,12 +1292,26 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     langEs.setAttribute('aria-pressed', en?'false':'true');
     langEn.setAttribute('aria-pressed', en?'true':'false');
     try{ localStorage.setItem('jrg-portfolio-lang', en?'en':'es'); }catch(e){}
+    try{
+      const u=new URL(location.href);
+      u.searchParams.set('lang', en?'en':'es');
+      history.replaceState(null,'',u);
+    }catch(e){}
     document.documentElement.removeAttribute('data-lang-pending');
     syncFeatured();
   }
-  let saved='es';
-  try{ const v=localStorage.getItem('jrg-portfolio-lang'); if(v==='en'||v==='es') saved=v; }catch(e){}
-  apply(saved);
+  function readLang(){
+    try{
+      const q=new URLSearchParams(location.search).get('lang');
+      if(q==='en'||q==='es') return q;
+    }catch(e){}
+    try{
+      const v=localStorage.getItem('jrg-portfolio-lang');
+      if(v==='en'||v==='es') return v;
+    }catch(e){}
+    return 'es';
+  }
+  apply(readLang());
   langEs.addEventListener('click', ()=>{apply('es'); if(lbOpen) lbShow();});
   langEn.addEventListener('click', ()=>{apply('en'); if(lbOpen) lbShow();});
 

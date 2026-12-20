@@ -145,20 +145,28 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lead-card li::before{content:"→";position:absolute;left:0;color:var(--cyan);font-weight:700}
 
 /* LOGO WALL (tools) */
-.logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:1.35rem 1.2rem;margin-top:.45rem}
+.logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:1.05rem 1rem;margin-top:.35rem}
+.ai-group{margin-top:.95rem;padding-top:.85rem;border-top:1px solid var(--panel-brd)}
+.ai-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem 1rem;margin-top:.7rem;max-width:46rem}
 .logo-tile{display:flex;flex-direction:column;align-items:center;gap:.75rem;transition:transform .2s}
 @media(hover:hover) and (pointer:fine){
 .logo-tile:hover{transform:translateY(-4px)}
 }
 .logo-tile img{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .logo-tile span{font-size:.76rem;color:var(--muted);letter-spacing:.02em;text-align:center;line-height:1.2}
-.tool-extra{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--panel-brd);display:flex;flex-wrap:wrap;gap:.45rem .5rem;align-items:center}
+.tool-extra{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--panel-brd);display:flex;flex-wrap:wrap;gap:.45rem .5rem;align-items:center}
 .tool-extra .te-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-right:.2rem}
 .tool-extra span:not(.te-label):not(.lang-note):not(.te-break):not(.lang-name){font-size:.78rem;color:var(--muted);border:1px solid var(--panel-brd);background:var(--panel);padding:.38rem .72rem;border-radius:8px}
 .tool-extra span.lang-name{font-family:var(--font-d);font-weight:600;font-size:.82rem;color:var(--text);border:1px solid rgba(34,211,238,.55);background:var(--cyan-soft);padding:.38rem .78rem;border-radius:8px}
 .tool-extra .lang-note{flex:1 1 28rem;min-width:min(100%,18rem);font-size:.78rem;line-height:1.35;color:var(--muted)}
 .tool-extra .te-break{flex-basis:100%;height:0}
-.logo-tile svg{height:46px;width:46px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.logo-tile svg{height:46px;width:46px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.stack-slide h2{margin-bottom:.7rem}
+.stack-slide .logo-wall{gap:.7rem .9rem}
+.stack-slide .logo-tile{gap:.42rem}
+.stack-slide .logo-tile img,.stack-slide .logo-tile svg{height:42px;width:42px}
+.stack-slide .ai-group,.stack-slide .tool-extra{margin-top:.62rem;padding-top:.58rem}
+.stack-slide .ai-row{margin-top:.5rem;gap:.55rem .8rem}
 /* CASE CARDS (volumen/alcance) */
 .casegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;margin-top:.4rem}
 .casecard{background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;padding:1.5rem 1.3rem;backdrop-filter:blur(8px);transition:border-color .25s,transform .25s;display:flex;flex-direction:column;gap:.4rem}
@@ -347,7 +355,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lang-switch{position:fixed;z-index:21;top:1.12rem;right:1.5rem;display:flex;padding:3px;gap:2px;border-radius:11px;border:1px solid var(--panel-brd);background:var(--panel);backdrop-filter:blur(8px)}
 .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;font-size:.78rem;letter-spacing:.06em;min-width:38px;height:32px;padding:0 .55rem;border-radius:8px;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--cyan-soft);color:var(--cyan)}
-.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ptable,.bars,.lead-card ul,.mchart,.certs{min-width:0}
+.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ai-row,.ptable,.bars,.lead-card ul,.mchart,.certs{min-width:0}
 .stat,.card,.step,.ind,.lead-card,.casecard,.adcase,.kpi,.copycard,.proj,.logo-tile,.diff-cols>*,.barrow,.barrow>*,.prow,.prow>*,.cert{min-width:0}
 .casecard h3,.proj h3,.card h3,.prow .pn,.barrow .bl,.big-quote{overflow-wrap:anywhere}
 .btn,.counter{flex-shrink:0}
@@ -413,7 +421,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 @media(max-width:540px){
   .stats,.stats.four,.inds,.steps,.lead-cols,.diff-cols,.certs{grid-template-columns:1fr}
   .diff-cols{gap:1.25rem}
-  .logo-wall{grid-template-columns:repeat(3,1fr);gap:1.35rem .7rem}
+  .logo-wall{grid-template-columns:repeat(3,1fr);gap:1.15rem .7rem}
+  .ai-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
   .kpis{grid-template-columns:1fr}
   .projects{grid-template-columns:repeat(2,1fr)}
   .barrow{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem}
@@ -786,7 +795,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="card" data-r="3"><div class="num">01</div><h3 data-i18n="svc.t1">Paid Media &amp; SEM</h3><div class="sub" data-i18n="svc.s1">Google Ads · Meta · LinkedIn · TikTok</div><p data-i18n="svc.p1">Estrategia y ejecución de campañas de alto presupuesto: Google Ads (Search, Performance Max, Shopping y Display), Meta Ads, LinkedIn Ads y TikTok Ads, hacia el CPA o el retorno objetivo.</p></div>
       <div class="card" data-r="4"><div class="num">02</div><h3 data-i18n="svc.t2">Medición y analítica</h3><div class="sub">GA4 · GTM · Search Console</div><p data-i18n="svc.p2">GA4, Google Tag Manager (GTM y data layer) y Search Console, con atribución contrastada contra ventas reales en WooCommerce para que la inversión se lea contra el resultado de negocio.</p></div>
       <div class="card" data-r="5"><div class="num">03</div><h3 data-i18n="svc.t3">CRM y email marketing</h3><div class="sub">HubSpot · Mailjet · Mailchimp · Hapee</div><p data-i18n="svc.p3">HubSpot, incluida la configuración práctica de conversiones para cliente; plantillas HTML en Mailjet; envíos de mailing en Mailchimp; y gestión de mailing en Hapee, plataforma relacionada con GoHighLevel.</p></div>
-      <div class="card" data-r="6"><div class="num">04</div><h3 data-i18n="svc.t4">Automatizaciones y código</h3><div class="sub" data-i18n="svc.s4">Zapier · Make · JS · Python</div><p data-i18n="svc.p4">Flujos con Zapier, Make y Google Sheets, más conocimiento y uso práctico de JavaScript y Python en front-end, scripts, etiquetado GTM/data layer y automatizaciones de marketing. También HTML5, CSS, WordPress, Elementor y WooCommerce.</p></div>
+      <div class="card" data-r="6"><div class="num">04</div><h3 data-i18n="svc.t4">Automatizaciones y código</h3><div class="sub" data-i18n="svc.s4">Zapier · Make · JS · Python</div><p data-i18n="svc.p4">Flujos con Zapier, Make y Google Sheets, más conocimiento y uso práctico de JavaScript y Python en front-end, scripts, etiquetado GTM/data layer y automatizaciones de marketing. También HTML5, CSS3, Bootstrap, WordPress, Elementor y WooCommerce.</p></div>
     </div>
   </section>
 
@@ -854,7 +863,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   </section>
 
   <!-- 11 · STACK con logos -->
-  <section class="slide">
+  <section class="slide stack-slide">
     <span class="kicker" data-r="1" data-i18n="tools.k">Herramientas</span>
     <h2 data-r="2" data-i18n="tools.h">Stack técnico.</h2>
     <div class="logo-wall" data-r="3">
@@ -872,6 +881,11 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=wordpress.org" alt="" onerror="this.style.display='none'"><span>WordPress</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=elementor.com" alt="" onerror="this.style.display='none'"><span>Elementor</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=woocommerce.com" alt="" onerror="this.style.display='none'"><span>WooCommerce</span></div>
+      <div class="logo-tile"><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg><span>HTML5</span></div>
+      <div class="logo-tile"><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></svg><span>CSS3</span></div>
+      <div class="logo-tile"><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></svg><span>JavaScript</span></div>
+      <div class="logo-tile"><svg viewBox="0 0 128 128" aria-hidden="true"><linearGradient id="python-original-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="python-original-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/></linearGradient><path fill="url(#python-original-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)"/><path fill="url(#python-original-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)"/><radialGradient id="python-original-c" cx="1825.678" cy="444.45" r="26.743" gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8B8B8" stop-opacity=".498"/><stop offset="1" stop-color="#7F7F7F" stop-opacity="0"/></radialGradient><path opacity=".444" fill="url(#python-original-c)" d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z"/></svg><span>Python</span></div>
+      <div class="logo-tile"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="bootstrap-a" x1="76.079" x2="523.48" y1="10.798" y2="365.95" gradientTransform="translate(1.11 14.613) scale(.24566)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9013fe"/><stop offset="1" stop-color="#6610f2"/></linearGradient><linearGradient id="bootstrap-b" x1="193.51" x2="293.51" y1="109.74" y2="278.87" gradientTransform="translate(0 52)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e5fc"/></linearGradient><filter id="bootstrap-c" width="197" height="249" x="161.9" y="135.46" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset dy="4"/><feGaussianBlur stdDeviation="8"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/><feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter></defs><path fill="url(#bootstrap-a)" d="M14.985 27.712c-.237-6.815 5.072-13.099 12.249-13.099h73.54c7.177 0 12.486 6.284 12.249 13.099-.228 6.546.068 15.026 2.202 21.94 2.141 6.936 5.751 11.319 11.664 11.883v6.387c-5.913.564-9.523 4.947-11.664 11.883-2.134 6.914-2.43 15.394-2.202 21.94.237 6.815-5.072 13.098-12.249 13.098h-73.54c-7.177 0-12.486-6.284-12.249-13.098.228-6.546-.068-15.026-2.203-21.94-2.14-6.935-5.76-11.319-11.673-11.883v-6.387c5.913-.563 9.533-4.947 11.673-11.883 2.135-6.914 2.43-15.394 2.203-21.94z"/><path fill="url(#bootstrap-b)" d="M267.1 364.46c47.297 0 75.798-23.158 75.798-61.355 0-28.873-20.336-49.776-50.532-53.085v-1.203c22.185-3.609 39.594-24.211 39.594-47.219 0-32.783-25.882-54.138-65.322-54.138h-88.74v217zm-54.692-189.48h45.911c24.958 0 39.131 11.128 39.131 31.279 0 21.505-16.484 33.535-46.372 33.535h-38.67zm0 161.96v-71.431h45.602c32.661 0 49.608 12.03 49.608 35.49 0 23.459-16.484 35.941-47.605 35.941z" filter="url(#bootstrap-c)" transform="translate(1.494 2.203) scale(.24566)"/></svg><span>Bootstrap</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=sheets.google.com" alt="" onerror="this.style.display='none'"><span>Sheets</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=zapier.com" alt="" onerror="this.style.display='none'"><span>Zapier</span></div>
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=make.com" alt="" onerror="this.style.display='none'"><span>Make</span></div>
@@ -880,10 +894,19 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="logo-tile"><img src="https://www.google.com/s2/favicons?sz=128&domain=trello.com" alt="" onerror="this.style.display='none'"><span>Trello</span></div>
       <div class="logo-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#00C4CC"/><path d="M15.8 8.9a4.7 4.7 0 100 6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg><span>Canva</span></div>
     </div>
-    <div class="tool-extra" data-r="4">
+    <div class="ai-group" data-r="4">
+      <span class="te-label" data-i18n="tools.ai.k">Uso de IA</span>
+      <div class="ai-row">
+        <div class="logo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></svg><span>Claude</span></div>
+        <div class="logo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F4F7FF" d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg><span>ChatGPT</span></div>
+        <div class="logo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EDECEC" d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"/></svg><span>Grok Build</span></div>
+        <div class="logo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F4F7FF" d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg><span>Grok</span></div>
+      </div>
+    </div>
+    <div class="tool-extra" data-r="5">
       <span class="te-label" data-i18n="tools.lang.k">Lenguajes</span><span class="lang-name">JavaScript</span><span class="lang-name">Python</span><span class="lang-note" data-i18n="tools.lang">Conocimiento y uso práctico en front-end, scripts, etiquetado GTM/data layer y automatizaciones de marketing.</span>
       <span class="te-break" aria-hidden="true"></span>
-      <span class="te-label" data-i18n="tools.also">También</span><span>HTML5</span><span>CSS</span><span>Search</span><span>Performance Max</span><span>Shopping</span><span>Display</span><span>Merchant Center</span><span>Data Layer</span>
+      <span class="te-label" data-i18n="tools.also">También</span><span>Search</span><span>Performance Max</span><span>Shopping</span><span>Display</span><span>Merchant Center</span><span>Data Layer</span>
     </div>
   </section>
 
@@ -1202,7 +1225,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "svc.p3":"HubSpot, including practical conversion setup for a client; HTML templates in Mailjet; mailing sends in Mailchimp; and mailing management in Hapee, a platform related to GoHighLevel.",
     "svc.t4":"Automations & code",
     "svc.s4":"Zapier · Make · JS · Python",
-    "svc.p4":"Flows with Zapier, Make and Google Sheets, plus practical knowledge and use of JavaScript and Python for front-end work, scripts, GTM/data layer tagging and marketing automations. Also HTML5, CSS, WordPress, Elementor and WooCommerce.",
+    "svc.p4":"Flows with Zapier, Make and Google Sheets, plus practical knowledge and use of JavaScript and Python for front-end work, scripts, GTM/data layer tagging and marketing automations. Also HTML5, CSS3, Bootstrap, WordPress, Elementor and WooCommerce.",
     "method.k":"How I work",
     "method.h":"A process that reduces<br>risk and speeds up <span class=\"grad\">results.</span>",
     "method.t1":"Audit",
@@ -1231,6 +1254,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "web.built":"Built with",
     "tools.k":"Tools",
     "tools.h":"Technical stack.",
+    "tools.ai.k":"AI tools",
     "tools.lang.k":"Languages",
     "tools.lang":"Practical knowledge and use in front-end work, scripts, GTM/data layer tagging and marketing automations.",
     "tools.also":"Also",

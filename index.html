@@ -210,6 +210,8 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .shot.on{outline:2px solid var(--cyan);outline-offset:2px}
 .shot:focus-visible,.featured:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .gcase{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:.15rem}
+.vcase{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:1rem;margin-top:.2rem;align-items:start}
+.vcase .featured img{max-height:min(52vh,460px)}
 .fine{margin-top:.35rem;color:var(--muted-2);font-size:.74rem;line-height:1.4}
 .sales{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem;margin-top:.15rem}
 .sales-card{background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;padding:.85rem .95rem .95rem;min-width:0}
@@ -361,7 +363,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .lang-switch{position:fixed;z-index:21;top:1.12rem;right:1.5rem;display:flex;padding:3px;gap:2px;border-radius:11px;border:1px solid var(--panel-brd);background:var(--panel);backdrop-filter:blur(8px)}
 .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;font-size:.78rem;letter-spacing:.06em;min-width:38px;height:32px;padding:0 .55rem;border-radius:8px;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--cyan-soft);color:var(--cyan)}
-.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ai-row,.stack-row,.ptable,.bars,.lead-card ul,.mchart,.certs{min-width:0}
+.stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.vcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ai-row,.stack-row,.ptable,.bars,.lead-card ul,.mchart,.certs{min-width:0}
 .stat,.card,.step,.ind,.lead-card,.casecard,.adcase,.kpi,.copycard,.proj,.logo-tile,.diff-cols>*,.barrow,.barrow>*,.prow,.prow>*,.cert{min-width:0}
 .casecard h3,.proj h3,.card h3,.prow .pn,.barrow .bl,.big-quote{overflow-wrap:anywhere}
 .btn,.counter{flex-shrink:0}
@@ -381,7 +383,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .logo-wall,.stack-slide .logo-wall{grid-template-columns:repeat(4,1fr)}
   .stack-row.code,.stack-row.ai,.stack-row.host{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
   .stack-row.host{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .case-board,.gcase,.copygrid,.sales{grid-template-columns:1fr}
+  .case-board,.gcase,.vcase,.copygrid,.sales{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
   .mchart{height:220px}
   .mv{font-size:.6rem}
@@ -590,6 +592,34 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       </article>
     </div>
     <p class="case-note" data-r="4" data-i18n="case.meta.note">Creatividades tomadas de la biblioteca de anuncios de Meta. Las cifras son de la cuenta; los anuncios no muestran métricas.</p>
+  </section>
+
+  <!-- 6a · CASO VIYES · META ADS -->
+  <section class="slide" id="slide-case-viyes">
+    <span class="kicker" data-r="1" data-i18n="case.meta.k">Casos de éxito · Meta Ads</span>
+    <h2 data-r="2" data-i18n-html="case.vy.h">Viyes · Viajar y Estudiar.<br><span class="grad">Anuncios en Meta.</span></h2>
+    <div class="vcase" data-r="3">
+      <article class="adcase">
+        <div class="adcase-h"><div><h3>Viyes · Viajar y Estudiar Global</h3><span class="rubro" data-i18n="case.vy.r">Educación internacional</span></div><span class="plat">Meta Ads</span></div>
+        <div class="car">
+          <p><b data-i18n="case.ctx">Contexto</b><span data-i18n="case.vy.c">Consultora para estudiar en el exterior: Au Pair, carreras universitarias y especialidades médicas.</span></p>
+          <p><b data-i18n="case.app">Enfoque</b><span data-i18n="case.vy.a">Meta Ads con piezas de Au Pair en Alemania y EE. UU., especialidad médica, testimonio y un mensaje a padres. El destino es viajaryestudiarglobal.com.</span></p>
+        </div>
+        <div class="fig"><span class="rl" data-i18n="case.vy.lib">En la biblioteca</span><b>13</b><span data-i18n="case.vy.f">anuncios activos · desde el 21 jul 2026</span></div>
+      </article>
+      <div class="gallery" data-shots>
+        <button type="button" class="featured" data-i18n-aria="case.zoom" aria-label="Ampliar"><img src="assets/images/casos/viyes-alemania.webp" alt="Anuncio de Au Pair en Alemania de Viajar y Estudiar Global" data-i18n-alt="case.vy.a2"></button>
+        <div class="thumbs">
+          <button type="button" class="shot"><img src="assets/images/casos/viyes-alemania.webp" alt="Anuncio de Au Pair en Alemania de Viajar y Estudiar Global" data-i18n-alt="case.vy.a2" width="972" height="818"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/viyes-eeuu.webp" alt="Anuncio de Au Pair en EE. UU. de Viajar y Estudiar Global" data-i18n-alt="case.vy.a3" width="972" height="790"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/viyes-medicina.webp" alt="Anuncio de especialidad médica de Viajar y Estudiar Global" data-i18n-alt="case.vy.a4" width="972" height="790"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/viyes-testimonio.webp" alt="Anuncio de testimonio de Viajar y Estudiar Global" data-i18n-alt="case.vy.a5" width="972" height="790"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/viyes-padres.webp" alt="Anuncio para padres de Viajar y Estudiar Global" data-i18n-alt="case.vy.a6" width="972" height="790"></button>
+          <button type="button" class="shot"><img src="assets/images/casos/viyes-grid.webp" alt="Grilla de anuncios de Viajar y Estudiar Global en Meta Ads" data-i18n-alt="case.vy.a1" width="1628" height="388"></button>
+        </div>
+      </div>
+    </div>
+    <p class="case-note" data-r="4" data-i18n="case.vy.note">Creatividades tomadas de la biblioteca de anuncios de Meta. La biblioteca no muestra inversión ni resultados de la cuenta.</p>
   </section>
 
   <!-- 6b · CASOS DE ÉXITO · GOOGLE ADS -->
@@ -1102,6 +1132,19 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "case.ip.a2":"iPhoneUp.cl video ad on Meta Ads",
     "case.ip.a3":"iPhoneUp.cl offer video on Meta Ads",
     "case.ip.a4":"Second iPhoneUp.cl video on Meta Ads",
+    "case.vy.h":"Viyes · Viajar y Estudiar.<br><span class=\"grad\">Ads on Meta.</span>",
+    "case.vy.r":"International education",
+    "case.vy.c":"Study-abroad consultancy: Au Pair, university degrees and medical specialties.",
+    "case.vy.a":"Meta Ads for Au Pair in Germany and the US, medical specialty, a testimonial and a message for parents. Destination: viajaryestudiarglobal.com.",
+    "case.vy.lib":"In the library",
+    "case.vy.f":"active ads · since Jul 21, 2026",
+    "case.vy.note":"Creatives from the Meta Ad Library. The library does not show spend or account results.",
+    "case.vy.a1":"Grid of Viajar y Estudiar Global ads on Meta Ads",
+    "case.vy.a2":"Viajar y Estudiar Global Au Pair ad for Germany",
+    "case.vy.a3":"Viajar y Estudiar Global Au Pair ad for the US",
+    "case.vy.a4":"Viajar y Estudiar Global medical-specialty ad",
+    "case.vy.a5":"Viajar y Estudiar Global testimonial ad",
+    "case.vy.a6":"Viajar y Estudiar Global ad for parents",
     "case.gg.k":"Success stories · Google Ads",
     "case.zoom":"Enlarge",
     "case.ai.r":"Education / Ad policy compliance",

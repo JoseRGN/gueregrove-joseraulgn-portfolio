@@ -428,8 +428,9 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .logo-wall,.stack-slide .logo-wall{grid-template-columns:repeat(3,1fr);gap:.85rem .55rem}
   .stack-row.code{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
   .stack-row.ai,.stack-row.host{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
-  .svc-campaigns{margin-top:.9rem;padding-top:.8rem}
-  .svc-campaigns .te-label{flex-basis:100%;margin-bottom:.1rem}
+  .svc-campaigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.9rem;padding-top:.8rem;gap:.45rem .5rem}
+  .svc-campaigns .te-label{grid-column:1/-1;margin:0 0 .1rem}
+  .svc-campaigns span:not(.te-label){text-align:center}
   .kpis{grid-template-columns:1fr}
   .projects{grid-template-columns:repeat(2,1fr)}
   .barrow{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem}

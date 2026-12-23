@@ -154,12 +154,9 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 }
 .logo-tile img{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .logo-tile span{font-size:.76rem;color:var(--muted);letter-spacing:.02em;text-align:center;line-height:1.2}
-.tool-extra{margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--panel-brd);display:flex;flex-wrap:wrap;gap:.45rem .5rem;align-items:center}
-.tool-extra .te-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-right:.2rem}
-.tool-extra span:not(.te-label):not(.lang-note):not(.te-break):not(.lang-name){font-size:.78rem;color:var(--muted);border:1px solid var(--panel-brd);background:var(--panel);padding:.38rem .72rem;border-radius:8px}
-.tool-extra span.lang-name{font-family:var(--font-d);font-weight:600;font-size:.82rem;color:var(--text);border:1px solid rgba(34,211,238,.55);background:var(--cyan-soft);padding:.38rem .78rem;border-radius:8px}
-.tool-extra .lang-note{flex:1 1 28rem;min-width:min(100%,18rem);font-size:.78rem;line-height:1.35;color:var(--muted)}
-.tool-extra .te-break{flex-basis:100%;height:0}
+.svc-campaigns{margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--panel-brd);display:flex;flex-wrap:wrap;gap:.5rem .55rem;align-items:center}
+.svc-campaigns .te-label{font-family:var(--font-d);font-weight:600;font-size:.82rem;letter-spacing:.02em;color:var(--text);margin-right:.25rem}
+.svc-campaigns span:not(.te-label){font-size:.8rem;color:var(--muted);border:1px solid var(--panel-brd);background:var(--panel);padding:.4rem .78rem;border-radius:8px}
 .logo-tile svg{height:46px;width:46px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .stack-slide h2{margin-bottom:.55rem}
 .stack-slide .logo-wall{grid-template-columns:repeat(7,1fr);gap:.48rem .65rem}
@@ -172,7 +169,6 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .stack-row.code{grid-template-columns:repeat(6,minmax(0,1fr))}
 .stack-row.ai{grid-template-columns:repeat(4,minmax(0,1fr));max-width:40rem}
 .stack-row.host{grid-template-columns:repeat(4,minmax(0,1fr));max-width:34rem}
-.stack-slide .tool-extra{margin-top:.5rem;padding-top:.48rem}
 /* CASE CARDS (volumen/alcance) */
 .casegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;margin-top:.4rem}
 .casecard{background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;padding:1.5rem 1.3rem;backdrop-filter:blur(8px);transition:border-color .25s,transform .25s;display:flex;flex-direction:column;gap:.4rem}
@@ -432,6 +428,9 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .logo-wall,.stack-slide .logo-wall{grid-template-columns:repeat(3,1fr);gap:.85rem .55rem}
   .stack-row.code{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
   .stack-row.ai,.stack-row.host{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+  .svc-campaigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.9rem;padding-top:.8rem;gap:.45rem .5rem}
+  .svc-campaigns .te-label{grid-column:1/-1;margin:0 0 .1rem}
+  .svc-campaigns span:not(.te-label){text-align:center}
   .kpis{grid-template-columns:1fr}
   .projects{grid-template-columns:repeat(2,1fr)}
   .barrow{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem}
@@ -806,6 +805,10 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
       <div class="card" data-r="5"><div class="num">03</div><h3 data-i18n="svc.t3">CRM y email marketing</h3><div class="sub">HubSpot · Mailjet · Mailchimp · Hapee</div><p data-i18n="svc.p3">HubSpot, incluida la configuración práctica de conversiones para cliente; plantillas HTML en Mailjet; envíos de mailing en Mailchimp; y gestión de mailing en Hapee, plataforma relacionada con GoHighLevel.</p></div>
       <div class="card" data-r="6"><div class="num">04</div><h3 data-i18n="svc.t4">Automatizaciones y código</h3><div class="sub" data-i18n="svc.s4">Zapier · Make · JS · Python</div><p data-i18n="svc.p4">Flujos con Zapier, Make y Google Sheets, más conocimiento y uso práctico de JavaScript y Python en front-end, scripts, etiquetado GTM/data layer y automatizaciones de marketing. También HTML5, CSS3, Bootstrap, WordPress, Elementor y WooCommerce.</p></div>
     </div>
+    <div class="svc-campaigns" data-r="7">
+      <span class="te-label" data-i18n="svc.camp.k">Tipos de campaña</span>
+      <span>Search</span><span>Performance Max</span><span>Shopping</span><span>Display</span>
+    </div>
   </section>
 
   <!-- 8 · METODOLOGÍA -->
@@ -926,11 +929,6 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
         <div class="logo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF6C2C" d="M4.586 9.346a.538.538 0 00-.34.113.561.561 0 00-.197.299L2.74 14.654h.922a.528.528 0 00.332-.113.561.561 0 00.2-.291l.968-3.604h.744a.677.677 0 01.317.077.703.703 0 01.24.199.732.732 0 01.129.281.65.65 0 01-.01.326.698.698 0 01-.676.526h-.385a.538.538 0 00-.337.113.561.561 0 00-.2.291l-.24.896h1.201a1.939 1.939 0 001.62-.867 1.988 1.988 0 00.265-.586l.027-.1a1.854 1.854 0 00.026-.907 1.973 1.973 0 00-1.031-1.34 1.875 1.875 0 00-.88-.21H4.587zm18.447 0a.401.401 0 00-.25.082.377.377 0 00-.14.217l-1.334 5.01a1.7 1.7 0 00.57-.096 1.806 1.806 0 00.496-.266 1.74 1.74 0 00.385-.408 1.648 1.648 0 00.234-.531l.996-3.696a.23.23 0 00-.045-.217.246.246 0 00-.2-.095h-.712zM8.381 10.643l-.133.503a.564.564 0 00-.006.26.544.544 0 00.1.221.552.552 0 00.185.154.53.53 0 00.252.06h2.157a.101.101 0 01.084.038.098.098 0 01.015.088l-.02.072-.324 1.201-.013.055a.172.172 0 01-.067.105.205.205 0 01-.127.04H9.178a.147.147 0 01-.12-.057.136.136 0 01-.027-.13c.022-.074.071-.112.147-.112h.808a.53.53 0 00.332-.112.564.564 0 00.2-.293l.132-.498H8.84a1.131 1.131 0 00-.38.065 1.152 1.152 0 00-.323.176 1.194 1.194 0 00-.256.271 1.052 1.052 0 00-.156.346l-.028.1a1.095 1.095 0 00-.013.533 1.203 1.203 0 00.212.464 1.141 1.141 0 00.918.453l2.157.006a.899.899 0 00.875-.67l.525-1.95a1.101 1.101 0 00.01-.514 1.114 1.114 0 00-.205-.444 1.149 1.149 0 00-.377-.312 1.048 1.048 0 00-.498-.12H8.38zm-6.397.01a1.924 1.924 0 00-.638.107 1.989 1.989 0 00-.553.295 1.962 1.962 0 00-.7 1.045l-.027.1a1.936 1.936 0 00-.023.905 1.955 1.955 0 00.361.786 1.986 1.986 0 00.668.554 1.875 1.875 0 00.88.21h.464l.266-.983a.23.23 0 00-.043-.215.239.239 0 00-.198-.096h-.423a.702.702 0 01-.319-.074.67.67 0 01-.24-.195.732.732 0 01-.127-.281.706.706 0 01.01-.34.73.73 0 01.256-.377.675.675 0 01.42-.14h.697a.538.538 0 00.338-.114.561.561 0 00.199-.297l.232-.89h-1.5zm11.08 0l-.982 3.689a.23.23 0 00.045.217.238.238 0 00.195.095h.711a.413.413 0 00.248-.08.363.363 0 00.143-.21l.644-2.41h.745a.678.678 0 01.318.075.708.708 0 01.238.2.735.735 0 01.129.28.65.65 0 01-.01.327l-.398 1.506a.243.243 0 00.24.312h.713a.403.403 0 00.244-.08.366.366 0 00.143-.213l.332-1.248a1.897 1.897 0 00.029-.908 1.955 1.955 0 00-.361-.79 1.987 1.987 0 00-.668-.554 1.889 1.889 0 00-.885-.209h-1.813zm5.793 0a1.458 1.458 0 00-.488.081 1.489 1.489 0 00-.752.58 1.493 1.493 0 00-.205.454l-.406 1.505a1.018 1.018 0 00-.016.508 1.139 1.139 0 00.205.446 1.095 1.095 0 00.377.312 1.071 1.071 0 00.498.115h2.502a.528.528 0 00.332-.113.561.561 0 00.2-.291l.21-.791h-2.748a.2.2 0 01-.191-.252l.299-1.127a.34.34 0 01.113-.162.281.281 0 01.18-.064h1.232a.153.153 0 01.147.193l-.026.1c-.022.075-.071.113-.146.113h-.81a.538.538 0 00-.339.111.526.526 0 00-.191.293l-.133.49h2.004a.887.887 0 00.547-.181.864.864 0 00.32-.483l.12-.45a1.11 1.11 0 00.013-.513 1.076 1.076 0 00-.203-.443 1.146 1.146 0 00-.375-.313 1.047 1.047 0 00-.498-.119h-1.772Z"/></svg><span>cPanel</span></div>
         <div class="logo-tile"><svg viewBox="0 0 109 113" aria-hidden="true" fill="none"><path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill="url(#supabase-g0)"/><path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill="url(#supabase-g1)" fill-opacity="0.2"/><path d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z" fill="#3ECF8E"/><defs><linearGradient id="supabase-g0" x1="53.9738" y1="54.974" x2="94.1635" y2="71.8295" gradientUnits="userSpaceOnUse"><stop stop-color="#249361"/><stop offset="1" stop-color="#3ECF8E"/></linearGradient><linearGradient id="supabase-g1" x1="36.1558" y1="30.578" x2="54.4844" y2="65.0806" gradientUnits="userSpaceOnUse"><stop/><stop offset="1" stop-opacity="0"/></linearGradient></defs></svg><span>Supabase</span></div>
       </div>
-    </div>
-    <div class="tool-extra" data-r="7">
-      <span class="te-label" data-i18n="tools.lang.k">Lenguajes</span><span class="lang-name">JavaScript</span><span class="lang-name">Python</span><span class="lang-note" data-i18n="tools.lang">Conocimiento y uso práctico en front-end, scripts, etiquetado GTM/data layer y automatizaciones de marketing.</span>
-      <span class="te-break" aria-hidden="true"></span>
-      <span class="te-label" data-i18n="tools.also">También</span><span>Search</span><span>Performance Max</span><span>Shopping</span><span>Display</span><span>Merchant Center</span><span>Data Layer</span>
     </div>
   </section>
 
@@ -1250,6 +1248,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "svc.t4":"Automations & code",
     "svc.s4":"Zapier · Make · JS · Python",
     "svc.p4":"Flows with Zapier, Make and Google Sheets, plus practical knowledge and use of JavaScript and Python for front-end work, scripts, GTM/data layer tagging and marketing automations. Also HTML5, CSS3, Bootstrap, WordPress, Elementor and WooCommerce.",
+    "svc.camp.k":"Campaign types",
     "method.k":"How I work",
     "method.h":"A process that reduces<br>risk and speeds up <span class=\"grad\">results.</span>",
     "method.t1":"Audit",
@@ -1281,9 +1280,6 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
     "tools.code.k":"Code & development",
     "tools.ai.k":"AI tools",
     "tools.host.k":"Deployment, data & infrastructure",
-    "tools.lang.k":"Languages",
-    "tools.lang":"Practical knowledge and use in front-end work, scripts, GTM/data layer tagging and marketing automations.",
-    "tools.also":"Also",
     "diff.k":"My differentiator",
     "diff.q":"I don't only launch campaigns: I measure the result against <span class=\"grad\">real sales and leads.</span>",
     "diff.t1":"GA4, GTM and WooCommerce",

@@ -208,6 +208,32 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .gcase{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:.15rem}
 .vcase{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:1rem;margin-top:.2rem;align-items:start}
 .vcase .featured img{max-height:min(52vh,460px)}
+@media(max-width:860px){
+  #slide-case-viyes .kicker{margin-bottom:.4rem}
+  #slide-case-viyes h2{font-size:clamp(1.42rem,6.2vw,1.85rem);margin-bottom:.5rem}
+  #slide-case-viyes .vcase{gap:.5rem}
+  #slide-case-viyes .adcase{padding:.68rem .78rem .72rem;gap:.28rem}
+  #slide-case-viyes .featured{padding:6px}
+  #slide-case-viyes .featured img{width:auto;max-width:100%;max-height:158px}
+  #slide-case-viyes .thumbs{gap:.28rem}
+  #slide-case-viyes .shot{width:48px;height:48px}
+  #slide-case-viyes .case-note{margin-top:.4rem;font-size:.72rem;line-height:1.35}
+}
+@media(max-width:860px) and (max-height:780px){
+  #slide-case-viyes h2{margin-bottom:.32rem}
+  #slide-case-viyes .adcase{padding:.52rem .68rem .56rem;gap:.22rem}
+  #slide-case-viyes .car{gap:.22rem}
+  #slide-case-viyes .featured img{max-height:118px}
+  #slide-case-viyes .shot{width:42px;height:42px}
+  #slide-case-viyes .case-note{margin-top:.28rem}
+}
+@media(max-width:860px) and (max-height:700px){
+  #slide-case-viyes .kicker{margin-bottom:.22rem}
+  #slide-case-viyes h2{font-size:1.28rem;margin-bottom:.22rem}
+  #slide-case-viyes .vcase{gap:.38rem}
+  #slide-case-viyes .featured img{max-height:92px}
+  #slide-case-viyes .case-note{margin-top:.18rem;font-size:.68rem}
+}
 .fine{margin-top:.35rem;color:var(--muted-2);font-size:.74rem;line-height:1.4}
 .sales{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem;margin-top:.15rem}
 .sales-card{background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;padding:.85rem .95rem .95rem;min-width:0}
@@ -357,6 +383,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 .zone{position:fixed;top:0;bottom:0;width:min(4vw,3.25rem);z-index:15;cursor:pointer}
 .zone.l{left:0}.zone.r{right:0}
 .lang-switch{position:fixed;z-index:21;top:1.12rem;right:1.5rem;display:flex;padding:3px;gap:2px;border-radius:11px;border:1px solid var(--panel-brd);background:var(--panel);backdrop-filter:blur(8px)}
+.topbar{display:none}
 .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-d);font-weight:600;font-size:.78rem;letter-spacing:.06em;min-width:38px;height:32px;padding:0 .55rem;border-radius:8px;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--cyan-soft);color:var(--cyan)}
 .stats,.cards,.steps,.inds,.lead-cols,.diff-cols,.casegrid,.case-board,.gcase,.vcase,.gallery,.thumbs,.sales,.kpis,.copygrid,.projects,.logo-wall,.ai-row,.stack-row,.ptable,.bars,.lead-card ul,.mchart,.certs{min-width:0}
@@ -396,6 +423,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .slide{top:3.55rem;right:0;bottom:6.55rem;left:0;padding:.75rem 1rem .35rem}
   .slide::after{min-height:.9rem}
   .brandmark{top:.72rem;left:.9rem;font-size:.9rem;max-width:calc(100% - 8.6rem)}
+  .topbar{display:block;position:fixed;z-index:19;top:0;left:0;right:0;height:3.55rem;pointer-events:none;background:linear-gradient(#060c1c 78%,rgba(6,12,28,.92) 88%,rgba(6,12,28,0))}
   .lang-switch{top:.52rem;right:.55rem}
   .lang-switch button{min-width:44px;height:38px}
   .dots{display:flex;bottom:4.2rem;gap:0;max-width:calc(100% - .6rem);justify-content:center}
@@ -407,6 +435,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
   .btn{width:44px;height:44px}
 }
 @media(max-height:520px){
+  .topbar{height:2.65rem}
   .slide{top:2.65rem;bottom:5.15rem;padding:.35rem .9rem .2rem}
   .slide::after{min-height:.7rem}
   .brandmark{top:.38rem;left:.7rem}
@@ -446,6 +475,7 @@ p.body{color:var(--muted);font-size:clamp(.95rem,1.3vw,1.14rem);line-height:1.7;
 <div class="bg-fx"></div>
 <div class="bg-grid"></div>
 <div class="progress" id="progress"></div>
+<div class="topbar" aria-hidden="true"></div>
 <div class="brandmark">JR<b>G</b> · <span data-i18n="brand">Portafolio</span></div>
 <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="aria.lang" aria-label="Idioma">
   <button type="button" id="langEs" aria-pressed="true">ES</button>
